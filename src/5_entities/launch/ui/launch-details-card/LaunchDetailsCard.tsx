@@ -32,24 +32,26 @@ const LaunchDetailsCard: React.FC<LaunchDetailsCardProps> = ({ launch }) => {
             />
             <span className="text-base">{launchInfo.status.name}</span>
           </div>
-          <h3 className="text-text-primary mb-2 truncate text-2xl font-bold">{launchInfo.name}</h3>
+          <h3 className="text-text-primary mb-2 truncate pr-18 text-xl font-bold text-wrap sm:text-2xl">
+            {launchInfo.name}
+          </h3>
 
           <div className="text-text-secondary space-y-1.5">
             <p className="flex items-center gap-2">
-              <RocketIcon className="h-7 w-7" />
+              <RocketIcon className="h-5 w-5 shrink-0 sm:h-7 sm:w-7" />
               Rocket: <strong className="text-text-primary">{launchInfo.rocket}</strong>
             </p>
             <p className="flex items-center gap-2 truncate">
-              <StationIcon className="h-7 w-7" />
+              <StationIcon className="h-5 w-5 shrink-0 sm:h-5 sm:w-5" />
               Pad: <strong className="text-text-primary">{launchInfo.pad}</strong>
             </p>
             <p className="text-text-secondary mt-2 line-clamp-2 italic">{launchInfo.status.description}</p>
           </div>
         </div>
 
-        <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-4">
+        <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/5 pt-4 sm:flex-row">
           <Link
-            className="rounded-lg p-2 transition-colors duration-200 ease-in-out hover:bg-white/5"
+            className="w-full rounded-lg p-2 transition-colors duration-200 ease-in-out hover:bg-white/5 sm:w-auto"
             to={`/agencies/${provider.id}`}
           >
             <div className="flex min-w-0 items-center gap-4">
@@ -64,7 +66,9 @@ const LaunchDetailsCard: React.FC<LaunchDetailsCardProps> = ({ launch }) => {
               </div>
             </div>
           </Link>
-          <span className="text-text-secondary rounded bg-white/10 px-2 py-0.5 font-medium">{provider.admin}</span>
+          <span className="text-text-secondary w-full rounded bg-white/10 px-2 py-0.5 font-medium sm:w-auto">
+            {provider.admin}
+          </span>
         </div>
       </div>
     </div>

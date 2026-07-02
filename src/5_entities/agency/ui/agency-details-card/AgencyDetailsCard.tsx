@@ -17,7 +17,7 @@ const AgencyDetailsCard: React.FC<AgencyDetailsCardProps> = ({ agency }) => {
 
   return (
     <div className="flex flex-col gap-10">
-      <div className="flex items-center justify-between gap-10">
+      <div className="flex flex-col items-center justify-between gap-10 md:flex-row">
         <div className="flex-1">
           <Image
             className="aspect-square object-contain"

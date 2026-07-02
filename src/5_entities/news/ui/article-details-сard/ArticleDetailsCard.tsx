@@ -17,9 +17,9 @@ const ArticleDetailsCard: React.FC<ArticleDetailsCardProps> = ({
 
   return (
     <div className="flex flex-col gap-10">
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <span className="text-text-primary text-lg font-bold">Author: {author}</span>
-        <div className="flex gap-6">
+        <div className="flex flex-col gap-4 sm:flex-row">
           <time className="italic">{`Published: ${formatDate(published, true)}`}</time>
           {isUpdated && <time className="italic">{`Updated: ${formatDate(updated, true)}`}</time>}
         </div>
@@ -28,7 +28,7 @@ const ArticleDetailsCard: React.FC<ArticleDetailsCardProps> = ({
         <Image type="article" alt={imageAlt} src={imageUrl} />
       </div>
       <div className="w-full">
-        <p className="text-text-primary text-xl italic">{description}</p>
+        <p className="text-text-primary text-justify text-xl italic">{description}</p>
       </div>
       <div>
         <a className="text-lg font-bold" target="_blank" href={websiteUrl}>

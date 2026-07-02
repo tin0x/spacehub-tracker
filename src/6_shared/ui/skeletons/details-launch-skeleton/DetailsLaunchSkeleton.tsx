@@ -19,15 +19,17 @@ const DetailsLaunchSkeleton: React.FC = () => {
               <Skeleton className="mt-2 py-1" count={0.5} />
             </div>
           </div>
-          <div className="mt-5 flex items-center justify-between border-t border-white/5 pt-4">
-            <div className="flex flex-1 items-center gap-4">
+          <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/5 pt-4 sm:flex-row">
+            <div className="flex w-full items-center gap-4 sm:flex-1">
               <Skeleton className="px-8 py-6" circle />
-              <div className="flex basis-1/4 flex-col gap-1">
+              <div className="flex flex-1 flex-col gap-1 sm:basis-1/4">
                 <Skeleton className="py-1" />
                 <Skeleton className="py-1" />
               </div>
             </div>
-            <Skeleton className="px-8 py-2" />
+            <div className="w-full sm:flex-1">
+              <Skeleton className="px-8 py-2" />
+            </div>
           </div>
         </div>
       </div>

@@ -20,8 +20,8 @@ const AstronautDetailsCard: React.FC<AstronautDetailsCardProps> = ({ astronaut }
 
   return (
     <div className="flex flex-col gap-10">
-      <div className="flex items-center justify-between gap-10">
-        <div className="flex-1">
+      <div className="flex flex-col items-center justify-between gap-10 md:flex-row">
+        <div className="w-full md:flex-1">
           <Image
             className="aspect-square"
             type="spacecraft"

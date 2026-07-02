@@ -1,8 +1,9 @@
 import { useSearchParams } from 'react-router-dom';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 export const useChangePage = (totalCount: number, itemsPerPage: number) => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const [windowWidth] = useState(() => window.innerWidth);
   const currentPage = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
 
   useEffect(() => {
@@ -12,7 +13,7 @@ export const useChangePage = (totalCount: number, itemsPerPage: number) => {
   const maxCount = Math.min(totalCount, 1000);
   const totalPages = Math.ceil(maxCount / itemsPerPage);
 
-  const siblingCount = 2;
+  const siblingCount = windowWidth < 460 ? 1 : 2;
   const startPage = Math.max(1, currentPage - siblingCount);
   const lastPage = Math.min(totalPages, currentPage + siblingCount);
 
