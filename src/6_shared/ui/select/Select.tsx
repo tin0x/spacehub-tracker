@@ -21,23 +21,29 @@ const Select: React.FC<SelectProps> = ({ selectOptions, selectParam, currentSele
         {displayedLabel}
         <ArrowDown className={cn('h-4 w-4 transition-transform duration-300 ease-in-out', { 'rotate-180': isOpen })} />
       </button>
-      {isOpen && (
-        <ul className="bg-surface rounded-custom-md absolute left-0 z-50 mt-2 w-full">
-          {selectOptions.map((option) => (
-            <button
-              key={option.value}
-              className="block w-full cursor-pointer px-4 py-1.5 text-lg transition-colors hover:bg-white/5 focus:bg-white/5 focus:outline-none"
-              type="button"
-              onClick={() => {
-                setIsOpen(false);
-                onClick(selectParam, option.value);
-              }}
-            >
-              {option.label}
-            </button>
-          ))}
-        </ul>
-      )}
+      <ul
+        className={cn(
+          'bg-surface rounded-custom-md translate-y10 absolute left-0 z-50 mt-2 w-full transition-all duration-200 ease-in-out',
+          {
+            'pointer-events:auto: visible translate-y-0 opacity-100': isOpen,
+            'pointer-events-none invisible -translate-y-10 opacity-0': !isOpen,
+          },
+        )}
+      >
+        {selectOptions.map((option) => (
+          <button
+            key={option.value}
+            className="block w-full cursor-pointer px-4 py-1.5 text-lg transition-colors hover:bg-white/5 focus:bg-white/5 focus:outline-none"
+            type="button"
+            onClick={() => {
+              setIsOpen(false);
+              onClick(selectParam, option.value);
+            }}
+          >
+            {option.label}
+          </button>
+        ))}
+      </ul>
     </div>
   );
 };

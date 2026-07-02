@@ -1,5 +1,5 @@
 export type QueryPlaceholderProps = {
-  type: 'empty' | 'error' | 'invalidPath';
+  type: 'empty' | 'error' | 'invalidPath' | 'errorBoundary';
   customMessage?: string;
   onClick?: () => void;
 };

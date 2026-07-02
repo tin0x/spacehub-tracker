@@ -9,7 +9,7 @@ const MissionInformationTable: React.FC<MissionInformationTableProps> = ({ missi
     { label: 'Rocket Type', value: mission.rocket },
     { label: 'Launch Window', value: mission.launchWindow },
     { label: 'Mission Goal', value: mission.description },
-    { label: 'Payload', value: mission.type },
+    { label: 'Mission Type', value: mission.type },
   ];
 
   return <InfoTable info={infoTableItems} />;

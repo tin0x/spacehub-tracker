@@ -28,7 +28,7 @@ const ArticleDetailsCard: React.FC<ArticleDetailsCardProps> = ({
         <Image type="article" alt={imageAlt} src={imageUrl} />
       </div>
       <div className="w-full">
-        <p className="text-text-primary text-justify text-xl italic">{description}</p>
+        <p className="text-text-primary text-justify text-lg italic sm:text-xl">{description}</p>
       </div>
       <div>
         <a className="text-lg font-bold" target="_blank" href={websiteUrl}>

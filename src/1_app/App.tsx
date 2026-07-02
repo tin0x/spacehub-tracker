@@ -12,6 +12,7 @@ import DetailsLaunchPage from '@pages/details-launch-page/ui/DetailsLaunchPage.t
 import DetailsSpacecraftPage from '@pages/details-spacecraft-page/ui/DetailsSpacecraftPage.tsx';
 import DetailsAstronautPage from '@pages/details-astronaut-page/ui/DetailsAstronautPage.tsx';
 import DetailsAgencyPage from '@pages/details-agency-page/ui/DetailsAgencyPage.tsx';
+import ErrorBoundaryPage from '@pages/error-boundary-page/ui/ErrorBoundaryPage.tsx';
 
 const App = () => {
   const routes = createBrowserRouter([
@@ -20,52 +21,57 @@ const App = () => {
       element: <Layout />,
       children: [
         {
-          index: true,
-          element: <HomePage />,
-        },
-        {
-          path: '*',
-          element: <NotFoundPage />,
-        },
-        {
-          path: 'launches',
-          element: <LaunchesListPage />,
-        },
-        {
-          path: 'launches/:id',
-          element: <DetailsLaunchPage />,
-        },
-        {
-          path: 'news',
-          element: <NewsPage />,
-        },
-        {
-          path: 'news/:id',
-          element: <DetailsNewsPage />,
-        },
-        {
-          path: 'spacecrafts',
-          element: <SpacecraftsListPage />,
-        },
-        {
-          path: 'spacecrafts/:id',
-          element: <DetailsSpacecraftPage />,
-        },
-        {
-          path: 'astronauts',
-          element: <AstronautsPage />,
-        },
-        {
-          path: 'astronauts/:id',
-          element: <DetailsAstronautPage />,
-        },
-        {
-          path: 'agencies',
-          element: <AgenciesPage />,
-        },
-        {
-          path: 'agencies/:id',
-          element: <DetailsAgencyPage />,
+          errorElement: <ErrorBoundaryPage />,
+          children: [
+            {
+              index: true,
+              element: <HomePage />,
+            },
+            {
+              path: '*',
+              element: <NotFoundPage />,
+            },
+            {
+              path: 'launches',
+              element: <LaunchesListPage />,
+            },
+            {
+              path: 'launches/:id',
+              element: <DetailsLaunchPage />,
+            },
+            {
+              path: 'news',
+              element: <NewsPage />,
+            },
+            {
+              path: 'news/:id',
+              element: <DetailsNewsPage />,
+            },
+            {
+              path: 'spacecrafts',
+              element: <SpacecraftsListPage />,
+            },
+            {
+              path: 'spacecrafts/:id',
+              element: <DetailsSpacecraftPage />,
+            },
+            {
+              path: 'astronauts',
+              element: <AstronautsPage />,
+            },
+            {
+              path: 'astronauts/:id',
+              element: <DetailsAstronautPage />,
+            },
+            {
+              path: 'agencies',
+              element: <AgenciesPage />,
+            },
+            {
+              path: 'agencies/:id',
+              element: <DetailsAgencyPage />,
+            },
+          ],
         },
       ],
     },

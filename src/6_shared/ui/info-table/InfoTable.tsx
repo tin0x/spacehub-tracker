@@ -9,7 +9,7 @@ const InfoTable: React.FC<InfoTableProps> = ({ info }) => {
         <li key={item.label} className="flex flex-col gap-1 border-t border-t-white py-2 text-lg sm:py-5">
           <span className="text-text-secondary">{item.label}</span>
           {item.link ? (
-            <Link className="border-b font-bold sm:w-max" to={item.link}>
+            <Link className="font-bold" to={item.link}>
               {item.value}
             </Link>
           ) : (

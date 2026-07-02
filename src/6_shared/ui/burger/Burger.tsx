@@ -20,7 +20,7 @@ const Burger: React.FC<BurgerProps> = ({ slot, onToggle, isOpen }) => {
   return (
     <div>
       <Button onClick={onToggle} variant="icon" typeColor="primary" Icon={isOpen ? IconClose : IconBurger} />
-      {isOpen && <div className="fixed top-30 left-0 z-100 h-screen w-full bg-gray-900 p-6 shadow-xl">{slot}</div>}
+      {isOpen && <div className="fixed top-27 left-0 z-100 h-dvh w-full bg-gray-900 p-6 shadow-xl">{slot}</div>}
     </div>
   );
 };
