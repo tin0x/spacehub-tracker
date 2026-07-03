@@ -11,7 +11,7 @@ The project strictly adheres to Feature-Sliced Design (FSD) architecture princip
 
 ## Live Demo
 
-- ***Deployed App:*** [Link to Vercel]()
+- ***Deployed App:*** [Link to Vercel](https://spacehub-tracker.vercel.app/)
 - ***Design Core:*** UI/UX concept inspired by [Figma Community](https://www.figma.com/community/file/1517802454717295638/space-launch)
 - ***Data Source:*** Powered by [LaunchLibrary API](https://lldev.thespacedevs.com/docs) & [Spaceflight News API](https://api.spaceflightnewsapi.net/v4/docs/#/)
 
