@@ -29,7 +29,7 @@ const mapVideo = (dto: CurrentLaunchDTO | UpcomingLaunchDTO) => {
 export const mapLaunchPreview = (dto: LaunchPreviewDTO): LaunchPreview => ({
   id: dto.id,
   name: dto.name,
-  status: dto.status.abbrev,
+  status: dto.status?.abbrev ?? 'unknown',
   image: dto.image?.thumbnail_url,
 });
 
@@ -37,17 +37,17 @@ export const mapCurrentLaunch = (dto: CurrentLaunchDTO): CurrentLaunch => ({
   launchInfo: {
     name: dto.name,
     image: dto.image?.image_url,
-    rocket: dto.rocket.configuration.name,
-    pad: dto.pad.name,
+    rocket: dto.rocket?.configuration.name ?? 'unknown',
+    pad: dto.pad?.name ?? 'unknown',
     status: {
-      name: dto.status.abbrev,
-      description: dto.status.description,
+      name: dto.status?.abbrev ?? 'unknown',
+      description: dto.status?.description ?? 'unknown',
     },
   },
   provider: {
     id: dto.launch_service_provider.id,
-    name: dto.launch_service_provider.name,
-    type: dto.launch_service_provider.type.name,
+    name: dto.launch_service_provider?.name ?? 'unknown',
+    type: dto.launch_service_provider.type?.name ?? 'unknown',
     country: dto.launch_service_provider?.country?.[0]?.name ?? 'unknown',
     admin: dto.launch_service_provider.administrator ?? 'unknown',
     logo: dto.launch_service_provider?.logo?.thumbnail_url,
@@ -63,8 +63,8 @@ export const mapUpcomingLaunch = (dto: UpcomingLaunchDTO): UpcomingLaunch => {
   return {
     video: mapVideo(dto),
     fallback: {
-      name: dto.image.name,
-      url: dto.image.image_url,
+      name: dto.image?.name ?? 'unknown',
+      url: dto.image?.image_url,
     },
     heading: {
       name: dto.name,
@@ -72,9 +72,9 @@ export const mapUpcomingLaunch = (dto: UpcomingLaunchDTO): UpcomingLaunch => {
     },
     timer: start,
     mission: {
-      description: dto.mission.description,
-      type: dto.mission.type,
-      rocket: dto.rocket.configuration.name,
+      description: dto.mission?.description ?? 'unknown',
+      type: dto.mission?.type ?? 'unknown',
+      rocket: dto.rocket?.configuration.name ?? 'unknown',
       launchWindow: `${convertTime(windowDiffLaunch).hours.toString()} hours`,
     },
   };
