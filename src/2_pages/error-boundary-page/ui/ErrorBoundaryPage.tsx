@@ -2,8 +2,10 @@ import React from 'react';
 import Container from '@shared/ui/container/Container.tsx';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
 import { useNavigate } from 'react-router-dom';
+import { useToggleTitle } from '@shared/hooks/ui/useToggleTitle.ts';
 
 const ErrorBoundaryPage: React.FC = () => {
+  useToggleTitle('Critical Error');
   const navigate = useNavigate();
 
   return (

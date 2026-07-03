@@ -1,12 +1,12 @@
 import React from 'react';
 import Heading from '@shared/ui/heading/Heading.tsx';
-import { useGetAgencies } from '@widgets/agency-widget/model/useGetAgencies.ts';
+import { useGetAgencies } from '@widgets/agency-list-widget/model/useGetAgencies.ts';
 import ChangePage from '@features/change-page/ui/ChangePage.tsx';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
 import AgencyPreviewList from '@entities/agency/ui/agency-preview-list/AgencyPreviewList.tsx';
 import AgencySkeleton from '@shared/ui/skeletons/agency-skeleton/AgencySkeleton.tsx';
 
-const AgencyWidget: React.FC = () => {
+const AgencyListWidget: React.FC = () => {
   const { data, totalCount, isEmpty, isLoading, isError, refetch } = useGetAgencies();
 
   const renderContent = () => {
@@ -26,4 +26,4 @@ const AgencyWidget: React.FC = () => {
   );
 };
 
-export default AgencyWidget;
+export default AgencyListWidget;

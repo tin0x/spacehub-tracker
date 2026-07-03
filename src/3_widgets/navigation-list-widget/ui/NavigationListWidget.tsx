@@ -1,9 +1,9 @@
 import React from 'react';
-import { navigationData } from '@widgets/navigation-widget/model/constants.ts';
+import { navigationData } from '@widgets/navigation-list-widget/model/constants.ts';
 import { NavLink } from 'react-router-dom';
 import { cn } from '@shared/lib/utils/cn.ts';
 
-const NavigationWidget: React.FC = () => {
+const NavigationListWidget: React.FC = () => {
   return (
     <nav className="w-full">
       <ul className="flex h-dvh w-full flex-col items-start lg:h-auto lg:flex-row lg:items-center">
@@ -29,4 +29,4 @@ const NavigationWidget: React.FC = () => {
   );
 };
 
-export default NavigationWidget;
+export default NavigationListWidget;

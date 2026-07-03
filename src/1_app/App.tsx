@@ -3,16 +3,16 @@ import Layout from '@app/layout/ui/Layout.tsx';
 import HomePage from '@pages/home-page/ui/HomePage.tsx';
 import NotFoundPage from '@pages/not-found-page/ui/NotFoundPage.tsx';
 import LaunchesListPage from '@pages/launches-list-page/ui/LaunchesListPage.tsx';
-import NewsPage from '@pages/news-page/ui/NewsPage.tsx';
 import SpacecraftsListPage from '@pages/spacecrafts-list-page/ui/SpacecraftsListPage.tsx';
-import AstronautsPage from '@pages/astronauts-page/ui/AstronautsPage.tsx';
-import AgenciesPage from '@pages/agencies-page/ui/AgenciesPage.tsx';
+import AstronautsListPage from '@pages/astronauts-list-page/ui/AstronautsListPage.tsx';
+import AgenciesListPage from '@pages/agencies-list-page/ui/AgenciesListPage.tsx';
 import DetailsNewsPage from '@pages/details-news-page/ui/DetailsNewsPage.tsx';
 import DetailsLaunchPage from '@pages/details-launch-page/ui/DetailsLaunchPage.tsx';
 import DetailsSpacecraftPage from '@pages/details-spacecraft-page/ui/DetailsSpacecraftPage.tsx';
 import DetailsAstronautPage from '@pages/details-astronaut-page/ui/DetailsAstronautPage.tsx';
 import DetailsAgencyPage from '@pages/details-agency-page/ui/DetailsAgencyPage.tsx';
 import ErrorBoundaryPage from '@pages/error-boundary-page/ui/ErrorBoundaryPage.tsx';
+import NewsListPage from '@pages/news-list-page/ui/NewsListPage.tsx';
 
 const App = () => {
   const routes = createBrowserRouter([
@@ -41,7 +41,7 @@ const App = () => {
             },
             {
               path: 'news',
-              element: <NewsPage />,
+              element: <NewsListPage />,
             },
             {
               path: 'news/:id',
@@ -57,7 +57,7 @@ const App = () => {
             },
             {
               path: 'astronauts',
-              element: <AstronautsPage />,
+              element: <AstronautsListPage />,
             },
             {
               path: 'astronauts/:id',
@@ -65,7 +65,7 @@ const App = () => {
             },
             {
               path: 'agencies',
-              element: <AgenciesPage />,
+              element: <AgenciesListPage />,
             },
             {
               path: 'agencies/:id',

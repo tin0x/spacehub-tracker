@@ -11,7 +11,7 @@ export const useGetDetailsArticle = () => {
     articleId ? { articleId } : skipToken,
   );
 
-  useToggleTitle(data?.title || 'Article')
+  useToggleTitle(data?.title || 'Article');
 
   return {
     data: data,

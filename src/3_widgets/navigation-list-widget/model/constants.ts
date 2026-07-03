@@ -1,4 +1,4 @@
-import type { NavigationData } from '@widgets/navigation-widget/types.ts';
+import type { NavigationData } from '@widgets/navigation-list-widget/types.ts';
 
 export const navigationData: NavigationData = [
   {

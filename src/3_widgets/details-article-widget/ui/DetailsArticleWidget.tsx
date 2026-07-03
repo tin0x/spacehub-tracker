@@ -8,9 +8,8 @@ import DetailsArticleSkeleton from '@shared/ui/skeletons/details-article-skeleto
 const DetailsArticleWidget: React.FC = () => {
   const { data, isLoading, isError, refetch } = useGetDetailsArticle();
 
-  if (isLoading) return <DetailsArticleSkeleton/>
+  if (isLoading) return <DetailsArticleSkeleton />;
   if (!data || isError) return <QueryPlaceholder type="error" onClick={refetch} />;
-
 
   return (
     <section>
