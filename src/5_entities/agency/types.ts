@@ -6,23 +6,6 @@ export type AgencyPreviewArgs = {
   search?: string;
 };
 
-export type AgencyPreviewDTO = {
-  id: number;
-  name: string;
-  country: {
-    alpha_3_code: string;
-  }[];
-  logo: {
-    name: string;
-    thumbnail_url: string;
-  };
-};
-
-export type AgencyPreviewsDTO = {
-  count: number;
-  results: AgencyPreviewDTO[];
-};
-
 export type AgencyPreview = {
   id: number;
   name: string;
@@ -40,40 +23,6 @@ export type AgencyPreviews = {
 
 export type CurrentAgencyArgs = {
   agencyId: number;
-};
-
-export type CurrentAgencyDTO = {
-  name: string;
-  type: {
-    name: string;
-  };
-  country: {
-    name: string;
-  }[];
-  description: string;
-  administrator: string;
-  launchers: string;
-  founding_year: number;
-  image: {
-    image_url: string;
-  };
-  logo: {
-    name: string;
-    image_url: string;
-  };
-  total_launch_count: number;
-  successful_launches: number;
-  failed_launches: number;
-  social_media_links: {
-    social_media: {
-      name: string;
-      logo: {
-        name: string;
-        thumbnail_url: string;
-      } | null;
-      url: string;
-    };
-  }[];
 };
 
 export type CurrentAgency = {

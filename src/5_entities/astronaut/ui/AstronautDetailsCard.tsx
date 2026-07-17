@@ -13,9 +13,19 @@ const AstronautDetailsCard: React.FC<AstronautDetailsCardProps> = ({ astronaut }
     { label: 'Date Birth', value: formatDate(basicInfo.dateBirth) },
     { label: 'Date Death', value: basicInfo?.dateDeath ? formatDate(basicInfo.dateDeath) : 'N/A' },
     { label: 'Nationality', value: basicInfo.nationality },
-    { label: 'Agency', value: careerInfo.agency.name, link: `/agencies/${careerInfo.agency.id}` },
-    { label: 'First flight', value: formatDate(careerInfo.firstFlight, true) },
-    { label: 'Last flight', value: formatDate(careerInfo.lastFlight, true) },
+    {
+      label: 'Agency',
+      value: careerInfo.agency?.name ?? 'unknown',
+      link: careerInfo.agency ? `/agencies/${careerInfo.agency.id}` : undefined,
+    },
+    {
+      label: 'First flight',
+      value: careerInfo.firstFlight ? formatDate(careerInfo.firstFlight, true) : 'N/A',
+    },
+    {
+      label: 'Last flight',
+      value: careerInfo.lastFlight ? formatDate(careerInfo.lastFlight, true) : 'N/A',
+    },
   ];
 
   return (

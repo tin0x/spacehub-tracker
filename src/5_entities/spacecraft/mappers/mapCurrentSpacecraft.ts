@@ -1,4 +1,5 @@
-import type { CurrentSpacecraft, CurrentSpacecraftDTO } from '@entities/spacecraft/types.ts';
+import type { CurrentSpacecraft } from '@entities/spacecraft/types.ts';
+import type { CurrentSpacecraftDTO } from '@entities/spacecraft/schemas/CurrentSpacecraftDTOSchema.ts';
 
 export const mapCurrentSpacecraft = (dto: CurrentSpacecraftDTO): CurrentSpacecraft => ({
   basicInfo: {
@@ -10,7 +11,7 @@ export const mapCurrentSpacecraft = (dto: CurrentSpacecraftDTO): CurrentSpacecra
     inUse: typeof dto.in_use === 'boolean' ? (dto.in_use ? 'Yes' : 'No') : 'unknown',
     image: {
       name: dto.image?.name ?? dto.name,
-      url: dto.image?.image_url,
+      url: dto.image?.image_url ?? '',
     },
   },
   config: {

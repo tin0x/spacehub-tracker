@@ -1,16 +1,17 @@
 import { baseSpaceDevsApi } from '@shared/api/baseSpaceDevsApi.ts';
 import type {
   CurrentLaunch,
-  CurrentLaunchDTO,
+  CurrentLaunchArgs,
   LaunchesPreview,
-  LaunchesPreviewDTO,
   LaunchPreviewArgs,
   UpcomingLaunch,
-  UpcomingLaunchDTO,
 } from '@entities/launch/types.ts';
 import { mapLaunchPreview } from '@entities/launch/mappers/mapLaunchPreview.ts';
 import { mapUpcomingLaunch } from '@entities/launch/mappers/mapUpcomingLaunch.ts';
 import { mapCurrentLaunch } from '@entities/launch/mappers/mapCurrentLaunch.ts';
+import { LaunchPreviewsDTOSchema } from '@entities/launch/schemas/LaunchPreviewsDTOSchema.ts';
+import { CurrentLaunchDTOSchema } from '@entities/launch/schemas/CurrentLaunchDTOSchema.ts';
+import { UpcomingLaunchesDTOSchema } from '@entities/launch/schemas/UpcomingLaunchesDTOSchema.ts';
 
 const launchApi = baseSpaceDevsApi.injectEndpoints({
   endpoints: (build) => ({
@@ -26,17 +27,19 @@ const launchApi = baseSpaceDevsApi.injectEndpoints({
           mode: 'list',
         },
       }),
-      transformResponse: (response: LaunchesPreviewDTO): LaunchesPreview => {
-        const launches = response.results.map(mapLaunchPreview);
-        return { count: response.count, launches };
+      transformResponse: (response: unknown): LaunchesPreview => {
+        const dto = LaunchPreviewsDTOSchema.parse(response);
+        const launches = dto.results.map(mapLaunchPreview);
+        return { count: dto.count, launches };
       },
     }),
-    getLaunchById: build.query({
+    getLaunchById: build.query<CurrentLaunch, CurrentLaunchArgs>({
       query: ({ launchId }) => ({
         url: `/launches/${launchId}`,
       }),
-      transformResponse: (response: CurrentLaunchDTO): CurrentLaunch => {
-        return mapCurrentLaunch(response);
+      transformResponse: (response: unknown): CurrentLaunch => {
+        const dto = CurrentLaunchDTOSchema.parse(response);
+        return mapCurrentLaunch(dto);
       },
     }),
     getUpcomingLaunch: build.query<UpcomingLaunch[], void>({
@@ -47,8 +50,9 @@ const launchApi = baseSpaceDevsApi.injectEndpoints({
           mode: 'detailed',
         },
       }),
-      transformResponse: (response: { results: UpcomingLaunchDTO[] }): UpcomingLaunch[] => {
-        return response.results.map(mapUpcomingLaunch);
+      transformResponse: (response: unknown): UpcomingLaunch[] => {
+        const dto = UpcomingLaunchesDTOSchema.parse(response);
+        return dto.results.map(mapUpcomingLaunch);
       },
     }),
   }),

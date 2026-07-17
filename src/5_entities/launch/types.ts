@@ -5,22 +5,6 @@ export type LaunchPreviewArgs = {
   search?: string;
 };
 
-export type LaunchPreviewDTO = {
-  id: string;
-  name: string;
-  status: {
-    abbrev: string;
-  };
-  image: {
-    thumbnail_url: string;
-  };
-};
-
-export type LaunchesPreviewDTO = {
-  count: number;
-  results: [];
-};
-
 export type LaunchPreview = {
   id: string;
   name: string;
@@ -33,49 +17,8 @@ export type LaunchesPreview = {
   launches: LaunchPreview[];
 };
 
-export type CurrentLaunchDTO = {
-  name: string;
-  status: {
-    abbrev: string;
-    description: string;
-  };
-  image: {
-    image_url: string;
-  };
-  window_end: string;
-  window_start: string;
-
-  launch_service_provider: {
-    id: number;
-    name: string;
-    type: {
-      name: string;
-    };
-    country: {
-      name: string;
-    }[];
-    administrator: string;
-    logo: {
-      thumbnail_url: string;
-    };
-  };
-  rocket: {
-    configuration: {
-      name: string;
-    };
-  };
-  pad: {
-    name: string;
-  };
-  vid_urls: {
-    title: string;
-    source: string;
-    feature_image: string;
-    url: string;
-    type: {
-      name: string;
-    };
-  }[];
+export type CurrentLaunchArgs = {
+  launchId: string;
 };
 
 export type CurrentLaunch = {
@@ -105,34 +48,6 @@ export type CurrentLaunch = {
     videoId: string | null;
     type: string;
   } | null;
-};
-
-export type UpcomingLaunchDTO = {
-  name: string;
-  window_start: string;
-  window_end: string;
-  image: {
-    name: string;
-    image_url: string;
-  };
-  rocket: {
-    configuration: {
-      name: string;
-    };
-  };
-  mission: {
-    type: string;
-    description: string;
-  };
-  vid_urls: {
-    title: string;
-    source: string;
-    feature_image: string;
-    url: string;
-    type: {
-      name: string;
-    };
-  }[];
 };
 
 export type UpcomingLaunch = {

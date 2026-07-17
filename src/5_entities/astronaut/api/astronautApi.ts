@@ -1,14 +1,9 @@
 import { baseSpaceDevsApi } from '@shared/api/baseSpaceDevsApi.ts';
-import type {
-  Astronaut,
-  AstronautArgs,
-  AstronautDTO,
-  AstronautPreviewArgs,
-  AstronautPreviews,
-  AstronautPreviewsDTO,
-} from '@entities/astronaut/types.ts';
+import type { Astronaut, AstronautArgs, AstronautPreviewArgs, AstronautPreviews } from '@entities/astronaut/types.ts';
 import { mapAstronautPreview } from '@entities/astronaut/mappers/mapAstronautPreview.ts';
 import { mapAstronaut } from '@entities/astronaut/mappers/mapAstronaut.ts';
+import { AstronautPreviewsDTOSchema } from '@entities/astronaut/schemas/AstronautPreviewsDTOSchema.ts';
+import { AstronautDTOSchema } from '@entities/astronaut/schemas/AstronautDTOSchema.ts';
 
 const astronautApi = baseSpaceDevsApi.injectEndpoints({
   endpoints: (build) => ({
@@ -24,9 +19,10 @@ const astronautApi = baseSpaceDevsApi.injectEndpoints({
           mode: 'list',
         },
       }),
-      transformResponse: (response: AstronautPreviewsDTO): AstronautPreviews => {
-        const astronauts = response.results.map(mapAstronautPreview);
-        return { count: response.count, results: astronauts };
+      transformResponse: (response: unknown): AstronautPreviews => {
+        const dto = AstronautPreviewsDTOSchema.parse(response);
+        const astronauts = dto.results.map(mapAstronautPreview);
+        return { count: dto.count, results: astronauts };
       },
     }),
     getAstronautById: build.query<Astronaut, AstronautArgs>({
@@ -36,8 +32,9 @@ const astronautApi = baseSpaceDevsApi.injectEndpoints({
           mode: 'normal',
         },
       }),
-      transformResponse: (response: AstronautDTO): Astronaut => {
-        return mapAstronaut(response);
+      transformResponse: (response: unknown): Astronaut => {
+        const dto = AstronautDTOSchema.parse(response);
+        return mapAstronaut(dto);
       },
     }),
   }),

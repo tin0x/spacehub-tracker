@@ -4,15 +4,14 @@ import type {
   ArticleFilteredPreviewArgs,
   ArticlePreview,
   ArticlePreviewArgs,
-  ArticlePreviewDTO,
   ArticlePreviews,
-  ArticlePreviewsDTO,
   CurrentArticle,
   CurrentArticleArgs,
-  CurrentArticleDTO,
 } from '@entities/news/types.ts';
 import { mapArticlePreview } from '@entities/news/mappers/mapArticlePreview.ts';
 import { mapCurrentArticle } from '@entities/news/mappers/mapCurrentArticle.ts';
+import { CurrentArticleDTOSchema } from '@entities/news/schemas/CurrentArticleDTOSchema.ts';
+import { ArticlePreviewsDTOSchema } from '@entities/news/schemas/ArticlePreviewsDTOSchema.ts';
 
 const newsApi = baseNewsApi.injectEndpoints({
   endpoints: (build) => ({
@@ -24,8 +23,9 @@ const newsApi = baseNewsApi.injectEndpoints({
           ordering: '-published_at',
         },
       }),
-      transformResponse: (response: { results: ArticlePreviewDTO[] }): ArticlePreview[] => {
-        return response.results.map(mapArticlePreview);
+      transformResponse: (response: unknown): ArticlePreview[] => {
+        const dto = ArticlePreviewsDTOSchema.parse(response);
+        return dto.results.map(mapArticlePreview);
       },
     }),
     getArticlesByNavigation: build.query<ArticlePreviews, ArticleFilteredPreviewArgs>({
@@ -38,17 +38,19 @@ const newsApi = baseNewsApi.injectEndpoints({
           search,
         },
       }),
-      transformResponse: (response: ArticlePreviewsDTO): ArticlePreviews => {
-        const articles = response.results.map(mapArticlePreview);
-        return { count: response.count, results: articles };
+      transformResponse: (response: unknown): ArticlePreviews => {
+        const dto = ArticlePreviewsDTOSchema.parse(response);
+        const articles = dto.results.map(mapArticlePreview);
+        return { count: dto.count, results: articles };
       },
     }),
     getArticleById: build.query<CurrentArticle, CurrentArticleArgs>({
       query: ({ articleId }) => ({
         url: `/articles/${articleId}`,
       }),
-      transformResponse: (response: CurrentArticleDTO): CurrentArticle => {
-        return mapCurrentArticle(response);
+      transformResponse: (response: unknown): CurrentArticle => {
+        const dto = CurrentArticleDTOSchema.parse(response);
+        return mapCurrentArticle(dto);
       },
     }),
   }),

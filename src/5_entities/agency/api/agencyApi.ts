@@ -1,14 +1,9 @@
 import { baseSpaceDevsApi } from '@shared/api/baseSpaceDevsApi.ts';
-import type {
-  AgencyPreviewArgs,
-  AgencyPreviews,
-  AgencyPreviewsDTO,
-  CurrentAgency,
-  CurrentAgencyArgs,
-  CurrentAgencyDTO,
-} from '@entities/agency/types.ts';
+import type { AgencyPreviewArgs, AgencyPreviews, CurrentAgency, CurrentAgencyArgs } from '@entities/agency/types.ts';
 import { mapAgencyPreview } from '@entities/agency/mappers/mapAgencyPreview.ts';
 import { mapCurrentAgency } from '@entities/agency/mappers/mapCurrentAgency.ts';
+import { AgencyPreviewsDTOSchema } from '@entities/agency/schemas/AgencyPreviewsDTOSchema.ts';
+import { CurrentAgencyDTOSchema } from '@entities/agency/schemas/CurrentAgencyDTOSchema.ts';
 
 const agencyApi = baseSpaceDevsApi.injectEndpoints({
   endpoints: (build) => ({
@@ -24,17 +19,19 @@ const agencyApi = baseSpaceDevsApi.injectEndpoints({
           mode: 'normal',
         },
       }),
-      transformResponse: (response: AgencyPreviewsDTO): AgencyPreviews => {
-        const agencies = response.results.map(mapAgencyPreview);
-        return { count: response.count, results: agencies };
+      transformResponse: (response: unknown): AgencyPreviews => {
+        const dto = AgencyPreviewsDTOSchema.parse(response);
+        const agencies = dto.results.map(mapAgencyPreview);
+        return { count: dto.count, results: agencies };
       },
     }),
     getAgencyById: build.query<CurrentAgency, CurrentAgencyArgs>({
       query: ({ agencyId }) => ({
         url: `/agencies/${agencyId}`,
       }),
-      transformResponse: (response: CurrentAgencyDTO): CurrentAgency => {
-        return mapCurrentAgency(response);
+      transformResponse: (response: unknown): CurrentAgency => {
+        const dto = CurrentAgencyDTOSchema.parse(response);
+        return mapCurrentAgency(dto);
       },
     }),
   }),

@@ -2,13 +2,13 @@ import { baseSpaceDevsApi } from '@shared/api/baseSpaceDevsApi.ts';
 import type {
   CurrentSpacecraft,
   CurrentSpacecraftArgs,
-  CurrentSpacecraftDTO,
   SpacecraftPreviewArgs,
   SpacecraftPreviews,
-  SpacecraftPreviewsDTO,
 } from '@entities/spacecraft/types.ts';
 import { mapSpacecraftPreview } from '@entities/spacecraft/mappers/mapSpacecraftPreview.ts';
 import { mapCurrentSpacecraft } from '@entities/spacecraft/mappers/mapCurrentSpacecraft.ts';
+import { SpacecraftPreviewsDTOSchema } from '@entities/spacecraft/schemas/SpacecraftPreviewsDTOSchema.ts';
+import { CurrentSpacecraftDTOSchema } from '@entities/spacecraft/schemas/CurrentSpacecraftDTOSchema.ts';
 
 const spacecraftApi = baseSpaceDevsApi.injectEndpoints({
   endpoints: (build) => ({
@@ -25,17 +25,19 @@ const spacecraftApi = baseSpaceDevsApi.injectEndpoints({
           mode: 'normal',
         },
       }),
-      transformResponse: (response: SpacecraftPreviewsDTO): SpacecraftPreviews => {
-        const spacecrafts = response.results.map(mapSpacecraftPreview);
-        return { count: response.count, results: spacecrafts };
+      transformResponse: (response: unknown): SpacecraftPreviews => {
+        const dto = SpacecraftPreviewsDTOSchema.parse(response);
+        const spacecrafts = dto.results.map(mapSpacecraftPreview);
+        return { count: dto.count, results: spacecrafts };
       },
     }),
     getSpacecraftById: build.query<CurrentSpacecraft, CurrentSpacecraftArgs>({
       query: ({ spacecraftId }) => ({
         url: `/spacecraft/${spacecraftId}`,
       }),
-      transformResponse: (response: CurrentSpacecraftDTO): CurrentSpacecraft => {
-        return mapCurrentSpacecraft(response);
+      transformResponse: (response: unknown): CurrentSpacecraft => {
+        const dto = CurrentSpacecraftDTOSchema.parse(response);
+        return mapCurrentSpacecraft(dto);
       },
     }),
   }),

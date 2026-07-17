@@ -1,10 +1,11 @@
-import type { CurrentLaunchDTO, UpcomingLaunchDTO } from '@entities/launch/types.ts';
+import type { UpcomingLaunchDTO } from '@entities/launch/types.ts';
+import type { CurrentLaunchDTO } from '@entities/launch/schemas/CurrentLaunchDTOSchema.ts';
 
 export const mapVideo = (dto: CurrentLaunchDTO | UpcomingLaunchDTO) => {
   const video =
-    dto.vid_urls.find((v) => v.source === 'youtube.com' && v.type.name === 'Official Webcast') ??
-    dto.vid_urls.find((v) => v.source === 'youtube.com') ??
-    dto.vid_urls.find((v) => v.url);
+    dto?.vid_urls?.find((v) => v.source === 'youtube.com' && v.type.name === 'Official Webcast') ??
+    dto?.vid_urls?.find((v) => v.source === 'youtube.com') ??
+    dto?.vid_urls?.find((v) => v.url);
 
   if (!video) return null;
 
