@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { skipToken } from '@reduxjs/toolkit/query';
-import { useToggleTitle } from '@shared/hooks/ui/useToggleTitle.ts';
 import { useGetLaunchByIdQuery } from '@entities/launch/api/launchApi.ts';
+import { useToggleTitle } from '@shared/hooks/router/useToggleTitle.ts';
 
 export const useGetDetailsLaunch = () => {
   const { id } = useParams();

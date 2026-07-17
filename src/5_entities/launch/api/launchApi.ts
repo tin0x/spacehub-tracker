@@ -8,7 +8,9 @@ import type {
   UpcomingLaunch,
   UpcomingLaunchDTO,
 } from '@entities/launch/types.ts';
-import { mapCurrentLaunch, mapLaunchPreview, mapUpcomingLaunch } from '@entities/launch/lib/mappers.ts';
+import { mapLaunchPreview } from '@entities/launch/mappers/mapLaunchPreview.ts';
+import { mapUpcomingLaunch } from '@entities/launch/mappers/mapUpcomingLaunch.ts';
+import { mapCurrentLaunch } from '@entities/launch/mappers/mapCurrentLaunch.ts';
 
 const launchApi = baseSpaceDevsApi.injectEndpoints({
   endpoints: (build) => ({

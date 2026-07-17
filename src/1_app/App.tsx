@@ -28,10 +28,6 @@ const App = () => {
               element: <HomePage />,
             },
             {
-              path: '*',
-              element: <NotFoundPage />,
-            },
-            {
               path: 'launches',
               element: <LaunchesListPage />,
             },
@@ -70,6 +66,10 @@ const App = () => {
             {
               path: 'agencies/:id',
               element: <DetailsAgencyPage />,
+            },
+            {
+              path: '*',
+              element: <NotFoundPage />,
             },
           ],
         },

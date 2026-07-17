@@ -7,7 +7,8 @@ import type {
   AstronautPreviews,
   AstronautPreviewsDTO,
 } from '@entities/astronaut/types.ts';
-import { mapAstronaut, mapAstronautPreview } from '@entities/astronaut/lib/mappers.ts';
+import { mapAstronautPreview } from '@entities/astronaut/mappers/mapAstronautPreview.ts';
+import { mapAstronaut } from '@entities/astronaut/mappers/mapAstronaut.ts';
 
 const astronautApi = baseSpaceDevsApi.injectEndpoints({
   endpoints: (build) => ({

@@ -1,6 +1,6 @@
 import React from 'react';
 import type { AstronautPreviewListProps } from '@entities/astronaut/types.ts';
-import AstronautPreviewItem from '@entities/astronaut/ui/astronaut-preview-item/AstronautPreviewItem.tsx';
+import AstronautPreviewItem from '@entities/astronaut/ui/AstronautPreviewItem.tsx';
 
 const AstronautPreviewList: React.FC<AstronautPreviewListProps> = ({ astronauts }) => {
   return (

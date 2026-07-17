@@ -2,8 +2,8 @@ import React from 'react';
 import { useGetDetailsAgency } from '@widgets/details-agency-widget/model/useGetDetailsAgency.ts';
 import Heading from '@shared/ui/heading/Heading.tsx';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
-import AgencyDetailsCard from '@entities/agency/ui/agency-details-card/AgencyDetailsCard.tsx';
 import DetailsAgencySkeleton from '@shared/ui/skeletons/details-agency-skeleton/DetailsAgencySkeleton.tsx';
+import AgencyDetailsCard from '@entities/agency/ui/AgencyDetailsCard.tsx';
 
 const DetailsAgencyWidget: React.FC = () => {
   const { data, isLoading, isError, refetch } = useGetDetailsAgency();

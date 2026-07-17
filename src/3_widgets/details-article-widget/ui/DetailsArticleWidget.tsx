@@ -2,8 +2,8 @@ import React from 'react';
 import Heading from '@shared/ui/heading/Heading.tsx';
 import { useGetDetailsArticle } from '@widgets/details-article-widget/model/useGetDetailsArticle.ts';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
-import ArticleDetailsCard from '@entities/news/ui/article-details-сard/ArticleDetailsCard.tsx';
 import DetailsArticleSkeleton from '@shared/ui/skeletons/details-article-skeleton/DetailsArticleSkeleton.tsx';
+import ArticleDetailsCard from '@entities/news/ui/ArticleDetailsCard.tsx';
 
 const DetailsArticleWidget: React.FC = () => {
   const { data, isLoading, isError, refetch } = useGetDetailsArticle();

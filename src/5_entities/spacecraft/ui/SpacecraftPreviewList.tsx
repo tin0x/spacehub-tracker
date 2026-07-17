@@ -1,6 +1,6 @@
 import React from 'react';
-import SpacecraftPreviewItem from '@entities/spacecraft/ui/spacecraft-preview-item/SpacecraftPreviewItem.tsx';
 import type { SpacecraftPreviewListProps } from '@entities/spacecraft/types.ts';
+import SpacecraftPreviewItem from '@entities/spacecraft/ui/SpacecraftPreviewItem.tsx';
 
 const SpacecraftPreviewList: React.FC<SpacecraftPreviewListProps> = ({ spacecrafts }) => {
   return (

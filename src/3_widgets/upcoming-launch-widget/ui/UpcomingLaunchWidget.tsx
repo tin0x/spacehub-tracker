@@ -5,7 +5,7 @@ import Heading from '@shared/ui/heading/Heading.tsx';
 import LaunchTimer from '@features/launch-timer/ui/LaunchTimer.tsx';
 import UpcomingLaunchSkeleton from '@shared/ui/skeletons/upcoming-launch-skeleton/UpcomingLaunchSkeleton.tsx';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
-import MissionInformationTable from '@entities/news/ui/mission-information-table/MissionInformationTable.tsx';
+import MissionInformationTable from '@entities/news/ui/MissionInformationTable.tsx';
 
 const UpcomingLaunchWidget: React.FC = () => {
   const { isEmpty, video, fallback, heading, timer, mission, isLoading, isError, handleGoHome } =

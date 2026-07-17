@@ -1,7 +1,7 @@
 import { useGetArticleByIdQuery } from '@entities/news/api/newsApi.ts';
 import { useParams } from 'react-router-dom';
 import { skipToken } from '@reduxjs/toolkit/query';
-import { useToggleTitle } from '@shared/hooks/ui/useToggleTitle.ts';
+import { useToggleTitle } from '@shared/hooks/router/useToggleTitle.ts';
 
 export const useGetDetailsArticle = () => {
   const { id } = useParams();

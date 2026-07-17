@@ -1,10 +1,10 @@
 import React from 'react';
-import LaunchPreviewList from '@entities/launch/ui/launch-preview-list/LaunchPreviewList.tsx';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
 import { useGetLaunches } from '@widgets/launch-list-widget/model/useGetLaunches.ts';
 import ChangePage from '@features/change-page/ui/ChangePage.tsx';
 import LaunchSkeleton from '@shared/ui/skeletons/launch-skeleton/LaunchSkeleton.tsx';
 import Heading from '@shared/ui/heading/Heading.tsx';
+import LaunchPreviewList from '@entities/launch/ui/LaunchPreviewList.tsx';
 
 const LaunchListWidget: React.FC = () => {
   const { launches, totalCount, isLoading, isEmpty, isError, refetch } = useGetLaunches();

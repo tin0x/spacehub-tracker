@@ -1,10 +1,10 @@
 import React from 'react';
-import SpacecraftPreviewList from '@entities/spacecraft/ui/spacecraft-preview-list/SpacecraftPreviewList.tsx';
 import ChangePage from '@features/change-page/ui/ChangePage.tsx';
 import { useGetSpacecraftsPreview } from '@widgets/spacecraft-list-widget/model/useGetSpacecraftsPreview.ts';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
 import Heading from '@shared/ui/heading/Heading.tsx';
 import SpacecraftsSkeleton from '@shared/ui/skeletons/spacecraft-skeleton/SpacecraftsSkeleton.tsx';
+import SpacecraftPreviewList from '@entities/spacecraft/ui/SpacecraftPreviewList.tsx';
 
 const SpacecraftListWidget: React.FC = () => {
   const { data, totalCount, isLoading, isEmpty, isError, refetch } = useGetSpacecraftsPreview();

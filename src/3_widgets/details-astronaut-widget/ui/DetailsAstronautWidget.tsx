@@ -1,9 +1,9 @@
 import React from 'react';
 import { useGetDetailsAstronaut } from '@widgets/details-astronaut-widget/model/useGetDetailsAstronaut.ts';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
-import AstronautDetailsCard from '@entities/astronaut/ui/astronaut-details-card/AstronautDetailsCard.tsx';
 import Heading from '@shared/ui/heading/Heading.tsx';
 import DetailsAstronautSkeleton from '@shared/ui/skeletons/details-astronaut-skeleton/DetailsAstronautSkeleton.tsx';
+import AstronautDetailsCard from '@entities/astronaut/ui/AstronautDetailsCard.tsx';
 
 const DetailsAstronautWidget: React.FC = () => {
   const { data, isLoading, isError, refetch } = useGetDetailsAstronaut();

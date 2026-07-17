@@ -1,6 +1,6 @@
 import React from 'react';
 import type { AgencyPreviewListProps } from '@entities/agency/types.ts';
-import AgencyPreviewItem from '@entities/agency/ui/agency-preview-item/AgencyPreviewItem.tsx';
+import AgencyPreviewItem from '@entities/agency/ui/AgencyPreviewItem.tsx';
 
 const AgencyPreviewList: React.FC<AgencyPreviewListProps> = ({ agencies }) => {
   return (

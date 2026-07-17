@@ -1,7 +1,7 @@
 import { useGetAstronautByIdQuery } from '@entities/astronaut/api/astronautApi.ts';
 import { useParams } from 'react-router-dom';
 import { skipToken } from '@reduxjs/toolkit/query';
-import { useToggleTitle } from '@shared/hooks/ui/useToggleTitle.ts';
+import { useToggleTitle } from '@shared/hooks/router/useToggleTitle.ts';
 
 export const useGetDetailsAstronaut = () => {
   const { id } = useParams();

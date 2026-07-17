@@ -7,7 +7,8 @@ import type {
   SpacecraftPreviews,
   SpacecraftPreviewsDTO,
 } from '@entities/spacecraft/types.ts';
-import { mapCurrentSpacecraft, mapSpacecraftPreview } from '@entities/spacecraft/lib/mappers.ts';
+import { mapSpacecraftPreview } from '@entities/spacecraft/mappers/mapSpacecraftPreview.ts';
+import { mapCurrentSpacecraft } from '@entities/spacecraft/mappers/mapCurrentSpacecraft.ts';
 
 const spacecraftApi = baseSpaceDevsApi.injectEndpoints({
   endpoints: (build) => ({

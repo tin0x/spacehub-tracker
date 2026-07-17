@@ -1,7 +1,7 @@
 import { useParams } from 'react-router-dom';
 import { useGetAgencyByIdQuery } from '@entities/agency/api/agencyApi.ts';
 import { skipToken } from '@reduxjs/toolkit/query';
-import { useToggleTitle } from '@shared/hooks/ui/useToggleTitle.ts';
+import { useToggleTitle } from '@shared/hooks/router/useToggleTitle.ts';
 
 export const useGetDetailsAgency = () => {
   const { id } = useParams();

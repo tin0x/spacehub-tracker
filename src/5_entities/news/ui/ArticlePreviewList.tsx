@@ -1,6 +1,6 @@
 import React from 'react';
 import type { ArticleListProps } from '@entities/news/types.ts';
-import ArticlePreviewItem from '@entities/news/ui/article-preview-item/ArticlePreviewItem.tsx';
+import ArticlePreviewItem from '@entities/news/ui/ArticlePreviewItem.tsx';
 
 const ArticlePreviewList: React.FC<ArticleListProps> = ({ articles }) => {
   const articlesArray = Array.isArray(articles) ? articles : articles.results;

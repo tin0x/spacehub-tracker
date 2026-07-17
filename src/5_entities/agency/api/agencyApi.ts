@@ -7,7 +7,8 @@ import type {
   CurrentAgencyArgs,
   CurrentAgencyDTO,
 } from '@entities/agency/types.ts';
-import { mapAgencyPreview, mapCurrentAgency } from '@entities/agency/lib/mappers.ts';
+import { mapAgencyPreview } from '@entities/agency/mappers/mapAgencyPreview.ts';
+import { mapCurrentAgency } from '@entities/agency/mappers/mapCurrentAgency.ts';
 
 const agencyApi = baseSpaceDevsApi.injectEndpoints({
   endpoints: (build) => ({
