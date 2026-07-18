@@ -13,7 +13,9 @@ const ArticlePreviewItem: React.FC<ArticleItemProps> = ({ id, title, imageURL, d
       to={`/news/${id}`}
     >
       <div className="flex min-w-0 flex-1 flex-col">
-        <h3 className="text-text-primary group-hover:text-accent mb-2 text-lg font-bold transition-colors">{title}</h3>
+        <h3 className="text-text-primary mb-2 text-lg font-bold transition-transform duration-300 group-hover:translate-x-4">
+          {title}
+        </h3>
         <p className="text-text-secondary line-clamp-3">{description}</p>
         <div className="mt-5 flex flex-col gap-2 lg:flex-row lg:gap-8">
           <time>{`Published: ${formatDate(published, true)}`}</time>
@@ -25,7 +27,7 @@ const ArticlePreviewItem: React.FC<ArticleItemProps> = ({ id, title, imageURL, d
           type="article"
           src={imageURL}
           alt={title}
-          className="rounded-custom-md transition-transform duration-300 group-hover:scale-102"
+          className="rounded-custom-md transition-transform duration-300 group-hover:scale-110"
         />
       </div>
     </Link>
