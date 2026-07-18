@@ -1,5 +1,5 @@
-import type { UpcomingLaunchDTO } from '@entities/launch/types.ts';
 import type { CurrentLaunchDTO } from '@entities/launch/schemas/CurrentLaunchDTOSchema.ts';
+import type { UpcomingLaunchDTO } from '@entities/launch/schemas/UpcomingLaunchesDTOSchema.ts';
 
 export const mapVideo = (dto: CurrentLaunchDTO | UpcomingLaunchDTO) => {
   const video =

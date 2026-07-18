@@ -13,7 +13,11 @@ const SpacecraftDetailsCard: React.FC<SpacecraftDetailsCardProps> = ({ spacecraf
     { label: 'Flights count', value: basicInfo.flightsCount.toString() },
     { label: 'Number of mission completions', value: basicInfo.missionEndsCount.toString() },
     { label: 'Type', value: config.type },
-    { label: 'Agency', value: config.agency.name, link: `/agencies/${config.agency.id}` },
+    {
+      label: 'Agency',
+      value: config.agency?.name ?? 'unknown',
+      link: config.agency?.id ? `/agencies/${config.agency.id}` : '/agencies/0',
+    },
     { label: 'Capability', value: config.capability },
     { label: 'Crew capacity', value: config.crewCapacity.toString() },
     { label: 'Maiden flight', value: formatDate(config.maidenFlight) },

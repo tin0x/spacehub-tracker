@@ -20,6 +20,7 @@ const UpcomingLaunchDTOSchema = z.object({
   vid_urls: z
     .array(
       z.object({
+        title: z.string(),
         source: z.string(),
         feature_image: z.string(),
         url: z.string(),
