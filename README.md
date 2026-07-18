@@ -41,6 +41,7 @@ The codebase relies strictly on a production-ready, ultra-modern tech stack:
 - ***State & Data Management:*** Redux Toolkit 2.12 and React Redux 9.3 structured with isolated feature slices. Async data hydration, automated request caching, and complex server response filtering are fully driven by RTK Query (transformResponse data mappers).
 - ***Client-Side Routing:*** React Router DOM 7.16 mapping dynamic parameters for entity indices, utilizing nested layouts with `<Outlet/>` wrappers, and leveraging localized error handling tree hooks.
 - ***Design System & Styling:*** Tailwind CSS v4, built with utility composition utilities (clsx + tailwind-merge) to guarantee robust, conflict-free dynamic styling across components.
+- ***Runtime Data Validation:*** Zod 4.4.3 (Type-safe schema validation, API response parsing, runtime data contracts, and automatic TypeScript type inference).
 - ***Asynchronous UI & Skeletal States:*** React-loading-skeleton 3.5 deployed to manage fluid content layout shifts during active widget and dashboard query polling states.
 - ***Asset & Bundler Optimization:*** Integrated build plugins featuring vite-plugin-image-optimizer 2.0 (powered by lossy sharp and svgo compressions) and vite-plugin-svgr 5.2 for converting inline vector layouts into declarative React SVG components.
 - ***Linter & Code Hygiene:*** Rigid ESLint 10 standards unified with Prettier 3.8 and prettier-plugin-tailwindcss to automate class ordering scripts and enforce high-quality styling maintainability.
