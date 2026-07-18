@@ -32,16 +32,16 @@ export const CurrentAgencyDTOSchema = z.object({
   failed_launches: z.number().nullish(),
   social_media_links: z.array(
     z.object({
-      social_media_links: z.object({
-        social_media: z.object({
-          name: z.string(),
-          logo: z.object({
+      social_media: z.object({
+        name: z.string(),
+        logo: z
+          .object({
             name: z.string(),
             thumbnail_url: z.string().nullish(),
-          }),
-          url: z.string().nullish(),
-        }),
+          })
+          .nullish(),
       }),
+      url: z.string().nullish(),
     }),
   ),
 });
