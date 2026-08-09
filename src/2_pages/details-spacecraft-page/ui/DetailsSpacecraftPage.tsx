@@ -1,6 +1,6 @@
 import React from 'react';
 import Container from '@shared/ui/container/Container.tsx';
-import DetailsSpacecraftWidget from '@widgets/details-spacecraft-widget/ui/DetailsSpacecraftWidget.tsx';
+import { DetailsSpacecraftWidget } from '@widgets/details-spacecraft-widget';
 
 const DetailsSpacecraftPage: React.FC = () => {
   return (

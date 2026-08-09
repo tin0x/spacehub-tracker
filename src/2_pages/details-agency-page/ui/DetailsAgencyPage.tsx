@@ -1,6 +1,6 @@
 import React from 'react';
 import Container from '@shared/ui/container/Container.tsx';
-import DetailsAgencyWidget from '@widgets/details-agency-widget/ui/DetailsAgencyWidget.tsx';
+import { DetailsAgencyWidget } from '@widgets/details-agency-widget';
 
 const DetailsAgencyPage: React.FC = () => {
   return (

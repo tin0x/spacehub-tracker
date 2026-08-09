@@ -4,7 +4,7 @@ import type { ContentFilterWidgetProps } from '@widgets/content-filter-widget/ty
 import RadioSwitch from '@shared/ui/radio-switch/RadioSwitch.tsx';
 import { useInitContentFilterWidget } from '@widgets/content-filter-widget/model/useInitContentFilterWidget.ts';
 import Heading from '@shared/ui/heading/Heading.tsx';
-import SearchByName from '@features/search-by-name/ui/SearchByName.tsx';
+import { SearchByName } from '@features/search-by-name';
 
 const ContentFilterWidget: React.FC<ContentFilterWidgetProps> = ({ pageKey }) => {
   const {

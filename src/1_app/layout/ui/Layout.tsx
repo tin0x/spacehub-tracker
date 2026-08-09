@@ -1,8 +1,8 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
-import HeaderWidget from '@widgets/header-widget/ui/HeaderWidget.tsx';
-import FooterWidget from '@widgets/footer-widget/ui/FooterWidget.tsx';
-import NavigationListWidget from '@widgets/navigation-list-widget/ui/NavigationListWidget.tsx';
+import { FooterWidget } from '@widgets/footer-widget';
+import { HeaderWidget } from '@widgets/header-widget';
+import { NavigationListWidget } from '@widgets/navigation-list-widget';
 
 const Layout: React.FC = () => {
   return (

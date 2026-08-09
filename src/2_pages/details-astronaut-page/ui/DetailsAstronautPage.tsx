@@ -1,6 +1,6 @@
 import React from 'react';
 import Container from '@shared/ui/container/Container.tsx';
-import DetailsAstronautWidget from '@widgets/details-astronaut-widget/ui/DetailsAstronautWidget.tsx';
+import { DetailsAstronautWidget } from '@widgets/details-astronaut-widget';
 
 const DetailsAstronautPage: React.FC = () => {
   return (

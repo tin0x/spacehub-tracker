@@ -3,7 +3,7 @@ import { useGetDetailsAgency } from '@widgets/details-agency-widget/model/useGet
 import Heading from '@shared/ui/heading/Heading.tsx';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
 import DetailsAgencySkeleton from '@shared/ui/skeletons/details-agency-skeleton/DetailsAgencySkeleton.tsx';
-import AgencyDetailsCard from '@entities/agency/ui/AgencyDetailsCard.tsx';
+import { AgencyDetailsCard } from '@entities/agency';
 
 const DetailsAgencyWidget: React.FC = () => {
   const { data, isLoading, isError, refetch } = useGetDetailsAgency();

@@ -3,7 +3,7 @@ import Heading from '@shared/ui/heading/Heading.tsx';
 import { useGetDetailsSpacecraft } from '@widgets/details-spacecraft-widget/model/useGetDetailsSpacecraft.ts';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
 import DetailsSpacecraftSkeleton from '@shared/ui/skeletons/details-spacecraft-skeleton/DetailsSpacecraftSkeleton.tsx';
-import SpacecraftDetailsCard from '@entities/spacecraft/ui/SpacecraftDetailsCard.tsx';
+import { SpacecraftDetailsCard } from '@entities/spacecraft';
 
 const DetailsSpacecraftWidget: React.FC = () => {
   const { data, isLoading, isError, refetch } = useGetDetailsSpacecraft();

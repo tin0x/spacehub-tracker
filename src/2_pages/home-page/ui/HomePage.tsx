@@ -1,8 +1,8 @@
 import React from 'react';
 import Container from '@shared/ui/container/Container.tsx';
-import UpcomingLaunchWidget from '@widgets/upcoming-launch-widget/ui/UpcomingLaunchWidget.tsx';
-import ArticleListWidget from '@widgets/article-list-widget/ui/ArticleListWidget.tsx';
 import { useToggleTitle } from '@shared/hooks/router/useToggleTitle.ts';
+import { ArticleListWidget } from '@widgets/article-list-widget';
+import { UpcomingLaunchWidget } from '@widgets/upcoming-launch-widget';
 
 const HomePage: React.FC = () => {
   useToggleTitle('Home');

@@ -2,7 +2,7 @@ import { useGetArticlesByNavigationQuery, useGetLimitedArticlesQuery } from '@en
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { skipToken } from '@reduxjs/toolkit/query';
 import { convertPageToOffset } from '@shared/lib/utils/convertPageToOffset.ts';
-import type { ArticleWidgetProps } from '@widgets/types.ts';
+import type { ArticleWidgetProps } from '@widgets/article-list-widget/types.ts';
 import { useEffect } from 'react';
 
 export const useGetListArticles = (pageKey: ArticleWidgetProps['pageKey']) => {

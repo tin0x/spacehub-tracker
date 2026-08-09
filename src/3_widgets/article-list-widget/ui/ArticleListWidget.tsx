@@ -3,10 +3,10 @@ import Heading from '@shared/ui/heading/Heading.tsx';
 import { useGetListArticles } from '@widgets/article-list-widget/model/useGetListArticles.ts';
 import ArticleSkeleton from '@shared/ui/skeletons/article-skeleton/ArticleSkeleton.tsx';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
-import ChangePage from '@features/change-page/ui/ChangePage.tsx';
 import { customTitles } from '@widgets/article-list-widget/constants.ts';
 import type { ArticleListWidgetProps } from '@widgets/article-list-widget/types.ts';
-import ArticlePreviewList from '@entities/news/ui/ArticlePreviewList.tsx';
+import { ArticlePreviewList } from '@entities/news';
+import { ChangePage } from '@features/change-page';
 
 const ArticleListWidget: React.FC<ArticleListWidgetProps> = ({ pageKey }) => {
   const { data: articles, totalCount, isEmpty, isLoading, isError, handleGoHome } = useGetListArticles(pageKey);

@@ -3,7 +3,7 @@ import { useGetDetailsAstronaut } from '@widgets/details-astronaut-widget/model/
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
 import Heading from '@shared/ui/heading/Heading.tsx';
 import DetailsAstronautSkeleton from '@shared/ui/skeletons/details-astronaut-skeleton/DetailsAstronautSkeleton.tsx';
-import AstronautDetailsCard from '@entities/astronaut/ui/AstronautDetailsCard.tsx';
+import { AstronautDetailsCard } from '@entities/astronaut';
 
 const DetailsAstronautWidget: React.FC = () => {
   const { data, isLoading, isError, refetch } = useGetDetailsAstronaut();

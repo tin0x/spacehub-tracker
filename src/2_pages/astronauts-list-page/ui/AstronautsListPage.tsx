@@ -1,7 +1,7 @@
 import React from 'react';
 import Container from '@shared/ui/container/Container.tsx';
-import AstronautListWidget from '@widgets/astronaut-list-widget/ui/AstronautListWidget.tsx';
 import { useToggleTitle } from '@shared/hooks/router/useToggleTitle.ts';
+import { AstronautListWidget } from '@widgets/astronaut-list-widget';
 
 const AstronautsListPage: React.FC = () => {
   useToggleTitle('Astronauts');

@@ -1,10 +1,10 @@
 import React from 'react';
 import Heading from '@shared/ui/heading/Heading.tsx';
 import { useGetAgencies } from '@widgets/agency-list-widget/model/useGetAgencies.ts';
-import ChangePage from '@features/change-page/ui/ChangePage.tsx';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
 import AgencySkeleton from '@shared/ui/skeletons/agency-skeleton/AgencySkeleton.tsx';
-import AgencyPreviewList from '@entities/agency/ui/AgencyPreviewList.tsx';
+import { AgencyPreviewList } from '@entities/agency';
+import { ChangePage } from '@features/change-page';
 
 const AgencyListWidget: React.FC = () => {
   const { data, totalCount, isEmpty, isLoading, isError, refetch } = useGetAgencies();

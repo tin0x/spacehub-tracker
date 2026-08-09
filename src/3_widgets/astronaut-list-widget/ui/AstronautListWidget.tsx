@@ -2,10 +2,10 @@ import React from 'react';
 import Heading from '@shared/ui/heading/Heading.tsx';
 import { useGetAstronauts } from '@widgets/astronaut-list-widget/model/useGetAstronauts.ts';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
-import ChangePage from '@features/change-page/ui/ChangePage.tsx';
-import ContentFilterWidget from '@widgets/content-filter-widget/ui/ContentFilterWidget.tsx';
 import AstronautSkeleton from '@shared/ui/skeletons/astronaut-skeleton/AstronautSkeleton.tsx';
-import AstronautPreviewList from '@entities/astronaut/ui/AstronautPreviewList.tsx';
+import { AstronautPreviewList } from '@entities/astronaut';
+import { ChangePage } from '@features/change-page';
+import { ContentFilterWidget } from '@widgets/content-filter-widget';
 
 const AstronautListWidget: React.FC = () => {
   const { data, totalCount, isEmpty, isLoading, isError, refetch } = useGetAstronauts();
