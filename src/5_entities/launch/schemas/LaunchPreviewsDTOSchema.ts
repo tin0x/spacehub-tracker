@@ -6,9 +6,11 @@ const LaunchPreviewDTOSchema = z.object({
   status: z.object({
     abbrev: z.string(),
   }),
-  image: z.object({
-    thumbnail_url: z.string(),
-  }),
+  image: z
+    .object({
+      thumbnail_url: z.string(),
+    })
+    .nullish(),
 });
 
 export const LaunchPreviewsDTOSchema = z.object({
