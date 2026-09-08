@@ -33,7 +33,7 @@ export type Astronaut = {
   basicInfo: {
     name: string;
     status: string;
-    age: number;
+    age: number | string;
     bio: string;
     nationality: string;
     dateBirth?: string;

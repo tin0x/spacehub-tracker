@@ -21,8 +21,8 @@ export const AstronautDTOSchema = z.object({
       image_url: z.string(),
     })
     .nullish(),
-  age: z.number(),
-  date_of_birth: z.string(),
+  age: z.union([z.string(), z.number()]).nullish(),
+  date_of_birth: z.string().nullish(),
   date_of_death: z.string().nullish(),
   nationality: z.array(
     z.object({

@@ -5,7 +5,7 @@ export const mapAstronaut = (dto: AstronautDTO): Astronaut => ({
   basicInfo: {
     name: dto.name,
     status: dto.status.name,
-    age: dto.age,
+    age: dto.age ?? 'unknown',
     bio: dto.bio ?? 'unknown',
     nationality: dto.nationality[0]?.nationality_name ?? 'unknown',
     dateBirth: dto.date_of_birth ?? undefined,

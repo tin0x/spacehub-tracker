@@ -34,7 +34,7 @@ const AstronautDetailsCard: React.FC<AstronautDetailsCardProps> = ({ astronaut }
         <div className="w-full md:flex-1">
           <Image
             className="aspect-square"
-            type="spacecraft"
+            type="astronaut"
             isRadius
             src={basicInfo.image.url}
             alt={basicInfo.image.alt}
