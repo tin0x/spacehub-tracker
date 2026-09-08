@@ -24,7 +24,21 @@ The project strictly adheres to Feature-Sliced Design (FSD) architecture princip
 
 ## Screenshots
 
+<p align="center">
+  <img src="./screenshots/screenshot-1.webp" alt="Home page" />
+</p>
 
+<p align="center">
+  <img src="./screenshots/screenshot-2.webp" alt="Video Player" />
+</p>
+
+<p align="center">
+  <img src="./screenshots/screenshot-3.webp" alt="List of Astronauts" />
+</p>
+
+<p align="center">
+  <img src="./screenshots/screenshot-4.webp" alt="Details Spacecraft Page" />
+</p>
 
 ---
 
