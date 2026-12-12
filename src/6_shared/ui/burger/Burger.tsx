@@ -1,8 +1,10 @@
-import React, { useEffect } from 'react';
-import Button from '@shared/ui/button/Button.tsx';
+'use client';
+
 import IconBurger from '@shared/assets/icons/burger.svg?react';
 import IconClose from '@shared/assets/icons/close.svg?react';
 import type { BurgerProps } from '@shared/ui/burger/types.ts';
+import Button from '@shared/ui/button/Button.tsx';
+import React, { useEffect } from 'react';
 
 const Burger: React.FC<BurgerProps> = ({ slot, onToggle, isOpen }) => {
   useEffect(() => {

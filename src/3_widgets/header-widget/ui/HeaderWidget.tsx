@@ -1,13 +1,15 @@
-import React, { useState } from 'react';
+'use client';
+
 import { cn } from '@shared/lib/utils/cn.ts';
-import type { HeaderWidgetProps } from '@widgets/header-widget/types.ts';
-import Logo from '@shared/ui/logo/Logo.tsx';
 import Burger from '@shared/ui/burger/Burger.tsx';
-import { useLocation } from 'react-router-dom';
+import Logo from '@shared/ui/logo/Logo.tsx';
+import type { HeaderWidgetProps } from '@widgets/header-widget/types.ts';
+import { usePathname } from 'next/navigation';
+import React, { useState } from 'react';
 
 const HeaderWidget: React.FC<HeaderWidgetProps> = ({ className, slot }) => {
   const [isOpenBurger, setIsOpenBurger] = useState(false);
-  const { pathname } = useLocation();
+  const pathname = usePathname();
   const [prevPathname, setPrevPathname] = useState(pathname);
 
   if (pathname !== prevPathname) {

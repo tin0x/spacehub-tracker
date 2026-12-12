@@ -1,8 +1,10 @@
-import { useLocation } from 'react-router-dom';
+'use client';
+
+import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
 const useScrollToTop = () => {
-  const location = useLocation();
+  const pathname = usePathname();
 
   useEffect(() => {
     window.scrollTo({
@@ -10,7 +12,7 @@ const useScrollToTop = () => {
       left: 0,
       behavior: 'smooth',
     });
-  }, [location.pathname]);
+  }, [pathname]);
 };
 
 export default useScrollToTop;

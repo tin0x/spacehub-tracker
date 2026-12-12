@@ -1,5 +1,5 @@
 import { formatDate } from '@shared/lib/utils/formatDate';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test } from '@jest/globals';
 
 describe('formatDate', () => {
   const date = '2026-12-12';

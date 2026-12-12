@@ -1,5 +1,5 @@
 import { convertTime } from '@shared/lib/utils/convertTime';
-import { expect, test } from 'vitest';
+import { expect, test } from '@jest/globals';
 
 test('convertTime', () => {
   const MS = 111111111;
