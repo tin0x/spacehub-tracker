@@ -1,7 +1,7 @@
 'use client';
 
-import IconBurger from '@shared/assets/icons/burger.svg?react';
-import IconClose from '@shared/assets/icons/close.svg?react';
+import IconBurger from '@shared/assets/icons/burger.svg';
+import IconClose from '@shared/assets/icons/close.svg';
 import type { BurgerProps } from '@shared/ui/burger/types.ts';
 import Button from '@shared/ui/button/Button.tsx';
 import React, { useEffect } from 'react';

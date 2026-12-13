@@ -1,8 +1,12 @@
-import { useSearchParams } from 'react-router-dom';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
 
 export const useChangePage = (totalCount: number, itemsPerPage: number) => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+
   const [windowWidth] = useState(() => window.innerWidth);
   const currentPage = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
 
@@ -29,28 +33,25 @@ export const useChangePage = (totalCount: number, itemsPerPage: number) => {
   const onTargetPage = (e: React.MouseEvent<HTMLButtonElement>) => {
     const targetPage = e.currentTarget.value.toString();
 
-    setSearchParams((prev) => {
-      prev.set('page', targetPage);
-      return prev;
-    });
+    const params = new URLSearchParams(searchParams);
+    params.set('page', targetPage);
+    router.push(`${pathname}?${params}`);
   };
 
   const onNextPage = () => {
     if (isLastPage) return;
 
-    setSearchParams((prev) => {
-      prev.set('page', (currentPage + 1).toString());
-      return prev;
-    });
+    const params = new URLSearchParams(searchParams);
+    params.set('page', (currentPage + 1).toString());
+    router.push(`${pathname}?${params}`);
   };
 
   const onPreviousPage = () => {
     if (isFirstPage) return;
 
-    setSearchParams((prev) => {
-      prev.set('page', (currentPage - 1).toString());
-      return prev;
-    });
+    const params = new URLSearchParams(searchParams);
+    params.set('page', (currentPage - 1).toString());
+    router.push(`${pathname}?${params}`);
   };
 
   return { slicedPages, currentPage, isLastPage, isFirstPage, totalPages, onNextPage, onPreviousPage, onTargetPage };

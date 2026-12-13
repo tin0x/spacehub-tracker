@@ -1,12 +1,15 @@
 import { useGetArticlesByNavigationQuery, useGetLimitedArticlesQuery } from '@entities/news/api/newsApi.ts';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+
 import { skipToken } from '@reduxjs/toolkit/query';
 import { convertPageToOffset } from '@shared/lib/utils/convertPageToOffset.ts';
-import { useEffect } from 'react';
 import type { ArticleListWidgetProps } from '@widgets/article-list-widget/types.ts';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useEffect } from 'react';
 
 export const useGetListArticles = (pageKey: ArticleListWidgetProps['pageKey']) => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
 
   // raw params
   const rawPage = searchParams.get('page');
@@ -32,19 +35,15 @@ export const useGetListArticles = (pageKey: ArticleListWidgetProps['pageKey']) =
     const hasTrashKeys = Array.from(searchParams.keys()).some((key) => !PARAM_KEYS.includes(key));
 
     if (isPageInvalid || isOrderingInvalid || hasTrashKeys) {
-      setSearchParams(
-        () => {
-          const cleanParams = new URLSearchParams();
-          cleanParams.set('ordering', ordering);
-          cleanParams.set('page', currentPage.toString());
+      const cleanParams = new URLSearchParams();
+      cleanParams.set('ordering', ordering);
+      cleanParams.set('page', currentPage.toString());
 
-          if (search) cleanParams.set('search', search);
-          return cleanParams;
-        },
-        { replace: true },
-      );
+      if (search) cleanParams.set('search', search);
+
+      router.replace(`${pathname}?${cleanParams.toString()}`);
     }
-  }, [setSearchParams, currentPage, ordering, rawPage, rawOrdering, searchParams, search, pageKey]);
+  }, [currentPage, ordering, rawPage, rawOrdering, searchParams, search, pageKey]);
 
   const limitedArticles = useGetLimitedArticlesQuery(pageKey === 'home' ? { limit: 5 } : skipToken);
   const articlesByNavigation = useGetArticlesByNavigationQuery(
@@ -64,8 +63,7 @@ export const useGetListArticles = (pageKey: ArticleListWidgetProps['pageKey']) =
   const isFetching = pageKey === 'news' ? articlesByNavigation.isFetching : limitedArticles.isFetching;
   const isError = pageKey === 'news' ? articlesByNavigation.isError : limitedArticles.isError;
 
-  const navigate = useNavigate();
-  const handleGoHome = () => navigate('/');
+  const handleGoHome = () => router.push('/');
 
   return {
     data: data || [],

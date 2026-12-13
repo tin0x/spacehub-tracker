@@ -1,6 +1,6 @@
 @import 'react-loading-skeleton/dist/skeleton.css';
 @import 'tailwindcss';
-@import '@app/styles/base.css';
-@import '@app/styles/fonts.css';
-@import '@app/styles/theme.css';
-@import '@app/styles/utilities.css';
+@import './base.css';
+@import './fonts.css';
+@import './theme.css';
+@import './utilities.css';

@@ -1,5 +1,5 @@
 import React from 'react';
-import LogoIcon from '@shared/assets/icons/logo.svg?react';
+import LogoIcon from '@shared/assets/icons/logo.svg';
 import type { LogoProps } from '@shared/ui/logo/types.ts';
 import Link from 'next/link';
 

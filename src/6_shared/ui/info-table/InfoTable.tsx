@@ -1,6 +1,6 @@
 import React from 'react';
 import type { InfoTableProps } from '@shared/ui/info-table/types.ts';
-import { Link } from 'react-router-dom';
+import Link from 'next/link'
 
 const InfoTable: React.FC<InfoTableProps> = ({ info }) => {
   return (
@@ -9,7 +9,7 @@ const InfoTable: React.FC<InfoTableProps> = ({ info }) => {
         <li key={item.label} className="flex flex-col gap-1 border-t border-t-white py-2 text-lg sm:py-5">
           <span className="text-text-secondary">{item.label}</span>
           {item.link ? (
-            <Link className="font-bold" to={item.link}>
+            <Link className="font-bold" href={item.link}>
               {item.value}
             </Link>
           ) : (

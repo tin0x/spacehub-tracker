@@ -1,9 +1,11 @@
 import { useGetUpcomingLaunchQuery } from '@entities/launch/api/launchApi.ts';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
 export const useGetInfoUpcomingLaunch = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
 
   const { futureLaunch, isLoading, isFetching, isError } = useGetUpcomingLaunchQuery(undefined, {
     selectFromResult: ({ data, isLoading, isFetching, isError }) => {
@@ -22,11 +24,12 @@ export const useGetInfoUpcomingLaunch = () => {
   useEffect(() => {
     const hasTrashKeys = Array.from(searchParams.keys()).length > 0;
 
-    if (hasTrashKeys) setSearchParams(() => new URLSearchParams(), { replace: true });
-  }, [searchParams, setSearchParams]);
+    if (hasTrashKeys) {
+      router.replace(pathname);
+    }
+  }, [searchParams]);
 
-  const navigate = useNavigate();
-  const handleGoHome = () => navigate('/');
+  const handleGoHome = () => router.push('/');
 
   return {
     isEmpty: !futureLaunch && !isLoading && !isFetching,

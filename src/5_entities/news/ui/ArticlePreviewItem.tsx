@@ -1,8 +1,8 @@
-import React from 'react';
 import type { ArticleItemProps } from '@entities/news/types.ts';
-import { Link } from 'react-router-dom';
-import Image from '@shared/ui/image/Image.tsx';
+import React from 'react';
 import { formatDate } from '@shared/lib/utils/formatDate.ts';
+import Image from '@shared/ui/image/Image.tsx';
+import Link from 'next/link';
 
 const ArticlePreviewItem: React.FC<ArticleItemProps> = ({ id, title, imageURL, description, published, updated }) => {
   const isUpdated = updated && new Date(updated).getTime() - new Date(published).getTime() > 60 * 1000;
@@ -10,7 +10,7 @@ const ArticlePreviewItem: React.FC<ArticleItemProps> = ({ id, title, imageURL, d
   return (
     <Link
       className="group flex flex-col-reverse justify-between gap-5 rounded-lg border-b px-4 py-5 transition-colors last:border-none hover:bg-white/5 sm:flex-row"
-      to={`/news/${id}`}
+      href={`/news/${id}`}
     >
       <div className="flex min-w-0 flex-1 flex-col">
         <h3 className="text-text-primary mb-2 text-lg font-bold transition-transform duration-300 group-hover:translate-x-4">

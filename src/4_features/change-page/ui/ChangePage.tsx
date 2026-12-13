@@ -1,7 +1,9 @@
-import React from 'react';
-import Pagination from '@shared/ui/pagination/Pagination.tsx';
-import type { ChangePageProps } from '@features/change-page/types.ts';
+'use client';
+
 import { useChangePage } from '@features/change-page/model/useChangePage.ts';
+import type { ChangePageProps } from '@features/change-page/types.ts';
+import Pagination from '@shared/ui/pagination/Pagination.tsx';
+import React from 'react';
 
 const ChangePage: React.FC<ChangePageProps> = ({ totalCount, itemsPerPage = 10 }) => {
   const { slicedPages, currentPage, isLastPage, isFirstPage, totalPages, onNextPage, onPreviousPage, onTargetPage } =
