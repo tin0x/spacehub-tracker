@@ -1,10 +1,14 @@
-import { useSearchParams } from 'react-router-dom';
-import React, { useEffect, useState } from 'react';
 import { useDebounce } from '@shared/hooks/api/useDebounce.ts';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import React, { useEffect, useState } from 'react';
 
 export const useSearchDataByValue = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const [value, setValue] = useState(searchParams.get('search') || '');
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const initialSearch = searchParams.get('search') || '';
+  const [value, setValue] = useState(initialSearch);
 
   const debouncedValue = useDebounce(value, 700);
 
@@ -18,26 +22,26 @@ export const useSearchDataByValue = () => {
   };
 
   useEffect(() => {
-    setSearchParams((prev) => {
-      const currentSearchInUrl = prev.get('search') || '';
+    const normalizedSearch = debouncedValue.trim();
+    const currentSearchInUrl = searchParams.get('search') || '';
 
-      if (debouncedValue === currentSearchInUrl) {
-        return prev;
-      }
+    const params = new URLSearchParams(searchParams);
+    params.set('search', currentSearchInUrl);
 
-      if (!debouncedValue.trim()) {
-        prev.delete('search');
-      } else {
-        prev.set('search', debouncedValue);
-      }
+    if (debouncedValue === currentSearchInUrl) return;
 
-      if (prev.has('page') && prev.get('page') !== '1') {
-        prev.set('page', '1');
-      }
+    if (!normalizedSearch) {
+      params.delete('search');
+    } else {
+      params.set('search', debouncedValue);
+    }
 
-      return prev;
-    });
-  }, [debouncedValue, setSearchParams]);
+    if (params.has('page') && params.get('page') !== '1') {
+      params.set('page', '1');
+    }
+
+    router.push(`${pathname}?${params.toString()}`);
+  }, [debouncedValue, pathname, router, searchParams]);
 
   return { value, handleChangeValue };
 };

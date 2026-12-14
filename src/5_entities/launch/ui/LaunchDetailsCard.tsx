@@ -2,10 +2,10 @@ import React from 'react';
 import type { LaunchDetailsCardProps } from '@entities/launch/types.ts';
 import VideoPlayer from '@shared/ui/video-player/VideoPlayer.tsx';
 import Image from '@shared/ui/image/Image.tsx';
-import RocketIcon from '@shared/assets/icons/rocket.svg?react';
-import StationIcon from '@shared/assets/icons/space-station.svg?react';
+import RocketIcon from '@shared/assets/icons/rocket.svg';
+import StationIcon from '@shared/assets/icons/space-station.svg';
 import { cn } from '@shared/lib/utils/cn.ts';
-import { Link } from 'react-router-dom';
+import Link from 'next/link'
 
 const LaunchDetailsCard: React.FC<LaunchDetailsCardProps> = ({ launch }) => {
   if (!launch) return;
@@ -52,7 +52,7 @@ const LaunchDetailsCard: React.FC<LaunchDetailsCardProps> = ({ launch }) => {
         <div className="mt-5 flex flex-col items-center justify-between gap-2 border-t border-white/5 pt-4 sm:flex-row">
           <Link
             className="w-full rounded-lg p-2 transition-colors duration-200 ease-in-out hover:bg-white/5 sm:w-auto"
-            to={`/agencies/${provider.id}`}
+            href={`/agencies/${provider.id}`}
           >
             <div className="flex min-w-0 items-center gap-4">
               <div className="h-10 w-10">

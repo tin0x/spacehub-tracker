@@ -1,8 +1,8 @@
 import React from 'react';
 import Button from '@shared/ui/button/Button.tsx';
 import type { PaginationProps } from '@shared/ui/pagination/types.ts';
-import ArrowLeft from '@shared/assets/icons/arrow-left.svg?react';
-import ArrowRight from '@shared/assets/icons/arrow-right.svg?react';
+import ArrowLeft from '@shared/assets/icons/arrow-left.svg';
+import ArrowRight from '@shared/assets/icons/arrow-right.svg';
 import { cn } from '@shared/lib/utils/cn.ts';
 
 const Pagination: React.FC<PaginationProps> = ({

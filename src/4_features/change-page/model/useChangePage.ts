@@ -1,5 +1,4 @@
-import { usePathname, useSearchParams } from 'next/navigation';
-import { useRouter } from 'next/router';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 
 export const useChangePage = (totalCount: number, itemsPerPage: number) => {
@@ -7,7 +6,12 @@ export const useChangePage = (totalCount: number, itemsPerPage: number) => {
   const pathname = usePathname();
   const router = useRouter();
 
-  const [windowWidth] = useState(() => window.innerWidth);
+  const [windowWidth, setWindowWidth] = useState(0);
+
+  useEffect(() => {
+    setWindowWidth(window.innerWidth);
+  }, []);
+
   const currentPage = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
 
   useEffect(() => {

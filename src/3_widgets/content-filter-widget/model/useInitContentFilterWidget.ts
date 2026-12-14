@@ -1,10 +1,12 @@
-import { useSearchParams } from 'react-router-dom';
 import { dataToFilter } from '@widgets/content-filter-widget/model/constants.ts';
 import type { PagesKeys } from '@widgets/content-filter-widget/types.ts';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import React from 'react';
 
 export const useInitContentFilterWidget = (pageKey: PagesKeys) => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
 
   const selectOptions = dataToFilter[pageKey].selectors;
   const radioOptions = dataToFilter[pageKey]?.radios?.options;
@@ -22,14 +24,14 @@ export const useInitContentFilterWidget = (pageKey: PagesKeys) => {
   };
 
   const handleChangeValue = (paramName: string, value: string) => {
-    setSearchParams((prev) => {
-      if (paramName !== 'ordering') {
-        prev.set('page', '1');
-      }
+    const params = new URLSearchParams(searchParams);
 
-      prev.set(paramName, value);
-      return prev;
-    });
+    if (paramName !== 'ordering') {
+      params.set('page', '1');
+    }
+
+    params.set(paramName, value);
+    router.push(`${pathname}?${params.toString()}`);
   };
 
   return {

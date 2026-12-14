@@ -1,10 +1,12 @@
 import { useGetLaunchesByNavigationQuery } from '@entities/launch/api/launchApi.ts';
-import { useSearchParams } from 'react-router-dom';
 import { convertPageToOffset } from '@shared/lib/utils/convertPageToOffset.ts';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
 export const useGetLaunches = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
 
   // raw params
   const rawOrdering = searchParams.get('ordering');
@@ -42,20 +44,15 @@ export const useGetLaunches = () => {
     const hasTrashKeys = Array.from(searchParams.keys()).some((key) => !PARAMS_KEYS.includes(key));
 
     if (isOrderingInvalid || isStatusInvalid || isPageInvalid || hasTrashKeys) {
-      setSearchParams(
-        () => {
-          const cleanParams = new URLSearchParams();
-          cleanParams.set('ordering', ordering);
-          cleanParams.set('status', status.toString());
-          cleanParams.set('page', page.toString());
+      const cleanParams = new URLSearchParams();
+      cleanParams.set('ordering', ordering);
+      cleanParams.set('status', status.toString());
+      cleanParams.set('page', page.toString());
 
-          if (search) cleanParams.set('search', search);
-          return cleanParams;
-        },
-        { replace: true },
-      );
+      if (search) cleanParams.set('search', search);
+      router.replace(`${pathname}?${cleanParams.toString()}`);
     }
-  }, [ordering, page, rawOrdering, rawPage, rawStatus, search, searchParams, setSearchParams, status]);
+  }, [ordering, page, rawOrdering, rawPage, rawStatus, search, searchParams, status]);
 
   const { data, isLoading, isFetching, isError, refetch } = useGetLaunchesByNavigationQuery({
     ordering,

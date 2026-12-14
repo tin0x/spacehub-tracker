@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
 import { useGetLaunches } from '@widgets/launch-list-widget/model/useGetLaunches.ts';

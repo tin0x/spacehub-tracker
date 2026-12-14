@@ -1,3 +1,5 @@
+'use client'
+
 import React from 'react';
 import Select from '@shared/ui/select/Select.tsx';
 import type { ContentFilterWidgetProps } from '@widgets/content-filter-widget/types.ts';

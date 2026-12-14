@@ -1,5 +1,5 @@
 import React from 'react';
-import SearchIcon from '@shared/assets/icons/search.svg?react';
+import SearchIcon from '@shared/assets/icons/search.svg';
 import type { SearchInputProps } from '@shared/ui/search-input/types.ts';
 
 const SearchInput: React.FC<SearchInputProps> = ({ placeholder, ...rest }) => {

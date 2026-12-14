@@ -1,13 +1,13 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import Image from '@shared/ui/image/Image.tsx';
 import type { LaunchPreviewItemProps } from '@entities/launch/types.ts';
+import Image from '@shared/ui/image/Image.tsx';
+import Link from 'next/link';
+import React from 'react';
 
 const LaunchPreviewItem: React.FC<LaunchPreviewItemProps> = ({ launchId, image, name, status }) => {
   return (
     <Link
       className="group flex flex-col gap-4 rounded-lg p-4 transition-colors duration-200 ease-in-out hover:bg-white/5"
-      to={`/launches/${launchId}`}
+      href={`/launches/${launchId}`}
     >
       <div className="rounded-custom-md h-70 overflow-hidden">
         <Image

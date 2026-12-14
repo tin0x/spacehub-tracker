@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import ArrowDown from '@shared/assets/icons/arrow-down.svg?react';
+import ArrowDown from '@shared/assets/icons/arrow-down.svg';
 import { cn } from '@shared/lib/utils/cn.ts';
 import type { SelectProps } from '@shared/ui/select/types.ts';
 import { useClickOutside } from '@shared/hooks/ui/useClickOutside.ts';

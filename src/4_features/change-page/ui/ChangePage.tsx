@@ -1,4 +1,3 @@
-'use client';
 
 import { useChangePage } from '@features/change-page/model/useChangePage.ts';
 import type { ChangePageProps } from '@features/change-page/types.ts';
