@@ -15,7 +15,7 @@ export const metadata: Metadata = {
       { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/favicon.png', type: 'image/png' },
     ],
-    apple: '/apple-touch-icon.png',
+    apple: '/favicon.png',
   },
 };
 

@@ -1,6 +1,6 @@
-import React from 'react';
 import type { LaunchPreviewListProps } from '@entities/launch/types.ts';
 import LaunchPreviewItem from '@entities/launch/ui/LaunchPreviewItem.tsx';
+import React from 'react';
 
 const LaunchPreviewList: React.FC<LaunchPreviewListProps> = ({ launches }) => {
   return (

@@ -1,9 +1,17 @@
 import { useGetLaunchesByNavigationQuery } from '@entities/launch/api/launchApi.ts';
+import type { LaunchesPreview, LaunchPreviewArgs } from '@entities/launch/types';
+import { skipToken } from '@reduxjs/toolkit/query';
 import { convertPageToOffset } from '@shared/lib/utils/convertPageToOffset.ts';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
-export const useGetLaunches = () => {
+export const useGetLaunches = ({
+  initialArgs,
+  initialData,
+}: {
+  initialArgs: LaunchPreviewArgs;
+  initialData: LaunchesPreview;
+}) => {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
@@ -28,6 +36,12 @@ export const useGetLaunches = () => {
   // data processing for the query
   const itemsPerPage = 10;
   const currentPage = convertPageToOffset(page, itemsPerPage);
+
+  const isInitialQuery =
+    ordering === initialArgs.ordering &&
+    status === initialArgs.status &&
+    search === initialArgs.search &&
+    currentPage === initialArgs.offset;
 
   // params processing for correct display
   useEffect(() => {
@@ -54,18 +68,24 @@ export const useGetLaunches = () => {
     }
   }, [ordering, page, rawOrdering, rawPage, rawStatus, search, searchParams, status]);
 
-  const { data, isLoading, isFetching, isError, refetch } = useGetLaunchesByNavigationQuery({
-    ordering,
-    status,
-    search,
-    offset: currentPage,
-  });
+  const { data, isLoading, isFetching, isError, refetch } = useGetLaunchesByNavigationQuery(
+    isInitialQuery
+      ? skipToken
+      : {
+          ordering,
+          status,
+          search,
+          offset: currentPage,
+        },
+  );
+
+  const launchesData = isInitialQuery ? initialData : data;
 
   return {
-    launches: data?.launches || [],
-    totalCount: data?.count || 0,
-    isLoading: isLoading || isFetching,
-    isEmpty: !data || data?.launches?.length === 0,
+    launches: launchesData?.launches ?? [],
+    totalCount: launchesData?.count ?? 0,
+    isLoading: isInitialQuery ? false : isLoading || isFetching,
+    isEmpty: !launchesData || launchesData.launches.length === 0,
     isError,
     refetch,
   };

@@ -1,15 +1,15 @@
-'use client'
+'use client';
 
-import React from 'react';
-import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
-import { useGetLaunches } from '@widgets/launch-list-widget/model/useGetLaunches.ts';
-import LaunchSkeleton from '@shared/ui/skeletons/launch-skeleton/LaunchSkeleton.tsx';
-import Heading from '@shared/ui/heading/Heading.tsx';
 import { LaunchPreviewList } from '@entities/launch';
 import { ChangePage } from '@features/change-page';
+import Heading from '@shared/ui/heading/Heading.tsx';
+import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
+import LaunchSkeleton from '@shared/ui/skeletons/launch-skeleton/LaunchSkeleton.tsx';
+import { useGetLaunches } from '@widgets/launch-list-widget/model/useGetLaunches.ts';
+import type { LaunchListWidgetProps } from '@widgets/launch-list-widget/types';
 
-const LaunchListWidget: React.FC = () => {
-  const { launches, totalCount, isLoading, isEmpty, isError, refetch } = useGetLaunches();
+const LaunchListWidget = ({ initialData, initialArgs }: LaunchListWidgetProps) => {
+  const { launches, totalCount, isLoading, isEmpty, isError, refetch } = useGetLaunches({ initialArgs, initialData });
 
   const renderContent = () => {
     if (isLoading) return <LaunchSkeleton count={9} />;
