@@ -1,25 +1,24 @@
 import { baseNewsApi } from '@shared/api/baseNewsApi.ts';
 
+import { mapArticlePreview } from '@entities/news/mappers/mapArticlePreview.ts';
+import { mapCurrentArticle } from '@entities/news/mappers/mapCurrentArticle.ts';
+import { ArticlePreviewsDTOSchema } from '@entities/news/schemas/ArticlePreviewsDTOSchema.ts';
+import { CurrentArticleDTOSchema } from '@entities/news/schemas/CurrentArticleDTOSchema.ts';
 import type {
   ArticleFilteredPreviewArgs,
   ArticlePreview,
-  ArticlePreviewArgs,
   ArticlePreviews,
   CurrentArticle,
   CurrentArticleArgs,
 } from '@entities/news/types.ts';
-import { mapArticlePreview } from '@entities/news/mappers/mapArticlePreview.ts';
-import { mapCurrentArticle } from '@entities/news/mappers/mapCurrentArticle.ts';
-import { CurrentArticleDTOSchema } from '@entities/news/schemas/CurrentArticleDTOSchema.ts';
-import { ArticlePreviewsDTOSchema } from '@entities/news/schemas/ArticlePreviewsDTOSchema.ts';
 
 const newsApi = baseNewsApi.injectEndpoints({
   endpoints: (build) => ({
-    getLimitedArticles: build.query<ArticlePreview[], ArticlePreviewArgs>({
-      query: ({ limit }) => ({
+    getLimitedArticles: build.query<ArticlePreview[], void>({
+      query: () => ({
         url: '/articles',
         params: {
-          limit,
+          limit: 5,
           ordering: '-published_at',
         },
       }),

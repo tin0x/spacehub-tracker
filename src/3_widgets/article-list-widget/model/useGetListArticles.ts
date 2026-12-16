@@ -1,12 +1,18 @@
 import { useGetArticlesByNavigationQuery, useGetLimitedArticlesQuery } from '@entities/news/api/newsApi.ts';
-
+import type { ArticlePreview } from '@entities/news/types';
 import { skipToken } from '@reduxjs/toolkit/query';
 import { convertPageToOffset } from '@shared/lib/utils/convertPageToOffset.ts';
 import type { ArticleListWidgetProps } from '@widgets/article-list-widget/types.ts';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
-export const useGetListArticles = (pageKey: ArticleListWidgetProps['pageKey']) => {
+export const useGetListArticles = ({
+  pageKey,
+  initialData,
+}: {
+  pageKey: ArticleListWidgetProps['pageKey'];
+  initialData: { articlesPreviews?: ArticlePreview[] };
+}) => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -45,7 +51,11 @@ export const useGetListArticles = (pageKey: ArticleListWidgetProps['pageKey']) =
     }
   }, [currentPage, ordering, rawPage, rawOrdering, searchParams, search, pageKey]);
 
-  const limitedArticles = useGetLimitedArticlesQuery(pageKey === 'home' ? { limit: 5 } : skipToken);
+  const articlesPreviews = initialData?.articlesPreviews;
+  const isFetchLimitedArticles = articlesPreviews || pageKey !== 'home' ? skipToken : undefined;
+
+  const limitedArticles = useGetLimitedArticlesQuery(isFetchLimitedArticles);
+
   const articlesByNavigation = useGetArticlesByNavigationQuery(
     pageKey === 'news'
       ? {
@@ -57,8 +67,11 @@ export const useGetListArticles = (pageKey: ArticleListWidgetProps['pageKey']) =
       : skipToken,
   );
 
-  const data = pageKey === 'news' ? articlesByNavigation.data?.results : limitedArticles.data;
-  const length = pageKey === 'news' ? articlesByNavigation?.data?.results.length : limitedArticles?.data?.length;
+  const data = pageKey === 'news' ? articlesByNavigation.data?.results : (articlesPreviews ?? limitedArticles.data);
+  const length =
+    pageKey === 'news'
+      ? articlesByNavigation?.data?.results.length
+      : (articlesPreviews?.length ?? limitedArticles?.data?.length);
   const isLoading = pageKey === 'news' ? articlesByNavigation.isLoading : limitedArticles.isLoading;
   const isFetching = pageKey === 'news' ? articlesByNavigation.isFetching : limitedArticles.isFetching;
   const isError = pageKey === 'news' ? articlesByNavigation.isError : limitedArticles.isError;
@@ -69,7 +82,7 @@ export const useGetListArticles = (pageKey: ArticleListWidgetProps['pageKey']) =
     data: data || [],
     totalCount: articlesByNavigation.data?.count ?? 0,
     isEmpty: length === 0,
-    isLoading: isLoading || isFetching,
+    isLoading: articlesPreviews ? false : isLoading || isFetching,
     isError,
     handleGoHome,
   };

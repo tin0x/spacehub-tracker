@@ -4,7 +4,7 @@ import type { LaunchPreviewArgs } from '@entities/launch/types';
 import { spaceDevsApiUrls } from '@shared/constants/api';
 import 'server-only';
 
-export const getLaunches = async (args: LaunchPreviewArgs) => {
+const getLaunches = async (args: LaunchPreviewArgs) => {
   const params = new URLSearchParams({
     ordering: args.ordering,
     status: String(args.status),
@@ -30,3 +30,5 @@ export const getLaunches = async (args: LaunchPreviewArgs) => {
     launches: dto.results.map(mapLaunchPreview),
   };
 };
+
+export default getLaunches;

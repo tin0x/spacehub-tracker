@@ -7,11 +7,11 @@ import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx'
 import UpcomingLaunchSkeleton from '@shared/ui/skeletons/upcoming-launch-skeleton/UpcomingLaunchSkeleton.tsx';
 import VideoPlayer from '@shared/ui/video-player/VideoPlayer.tsx';
 import { useGetInfoUpcomingLaunch } from '@widgets/upcoming-launch-widget/model/useGetInfoUpcomingLaunch.ts';
-import React from 'react';
+import type { UpcomingLaunchWidgetProps } from '@widgets/upcoming-launch-widget/types';
 
-const UpcomingLaunchWidget: React.FC = () => {
+const UpcomingLaunchWidget = ({ initialData }: UpcomingLaunchWidgetProps) => {
   const { isEmpty, video, fallback, heading, timer, mission, isLoading, isError, handleGoHome } =
-    useGetInfoUpcomingLaunch();
+    useGetInfoUpcomingLaunch({ initialData });
 
   if (isLoading) return <UpcomingLaunchSkeleton />;
   if (isEmpty) return <QueryPlaceholder type="empty" />;

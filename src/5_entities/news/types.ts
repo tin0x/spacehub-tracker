@@ -1,5 +1,6 @@
 export type ArticlePreviewArgs = {
-  limit: number;
+  limit: string;
+  ordering: string;
 };
 
 export type ArticleFilteredPreviewArgs = {

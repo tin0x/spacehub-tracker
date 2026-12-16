@@ -50,6 +50,11 @@ export type CurrentLaunch = {
   } | null;
 };
 
+export type UpcomingLaunchArgs = {
+  limit: string;
+  mode: string;
+};
+
 export type UpcomingLaunch = {
   video: {
     title: string;

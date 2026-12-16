@@ -1,4 +1,4 @@
-import { getLaunches } from '@entities/launch/api/getLaunches.server';
+import { getLaunches } from '@entities/launch';
 import Container from '@shared/ui/container/Container.tsx';
 import { ContentFilterWidget } from '@widgets/content-filter-widget';
 import { LaunchListWidget } from '@widgets/launch-list-widget';
