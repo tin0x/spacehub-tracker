@@ -12,12 +12,19 @@ export const metadata: Metadata = {
     default: 'SpaceHub',
     template: 'SpaceHub | %s',
   },
+  description: 'Your space exploration hub.',
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/favicon.png', type: 'image/png' },
     ],
     apple: '/favicon.png',
+  },
+  openGraph: {
+    title: 'SpaceHub',
+    description: 'Your space exploration hub.',
+    images: ['/preview.webp'],
+    type: 'website',
   },
 };
 
