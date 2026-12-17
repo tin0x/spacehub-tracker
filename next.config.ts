@@ -1,7 +1,6 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ['192.168.1.17'],
   turbopack: {
     rules: {
       '*.svg': {
@@ -13,10 +12,31 @@ const nextConfig: NextConfig = {
             },
           },
         ],
-        as: '*.js'
+        as: '*.js',
       },
     },
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'assets.science.nasa.gov',
+      },
+      {
+        protocol: 'https',
+        hostname: 'europeanspaceflight.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.nasaspaceflight.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'thespacedevs-dev.nyc3.digitaloceanspaces.com',
+      },
+    ],
+  },
+  allowedDevOrigins: ['192.168.1.17'],
 };
 
 export default nextConfig;

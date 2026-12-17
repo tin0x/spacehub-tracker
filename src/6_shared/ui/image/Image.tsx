@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
-import type { ImageProps } from '@shared/ui/image/types.ts';
-import { stubs } from '@shared/ui/image/constants.ts';
+'use client';
+
 import { cn } from '@shared/lib/utils/cn.ts';
+import { stubs } from '@shared/ui/image/constants.ts';
+import type { ImageProps } from '@shared/ui/image/types.ts';
+import NextImage from 'next/image';
+import React, { useState } from 'react';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 
 const Image: React.FC<ImageProps> = ({ className, type, src, alt, isRadius, ...rest }) => {
@@ -18,9 +21,9 @@ const Image: React.FC<ImageProps> = ({ className, type, src, alt, isRadius, ...r
           </SkeletonTheme>
         </div>
       )}
-      <img
-        key={src}
-        className={cn('h-full w-full object-cover', { 'rounded-custom-md': isRadius }, className)}
+      <NextImage
+        className={cn('object-cover', { 'rounded-custom-md': isRadius }, className)}
+        fill
         alt={alt}
         src={currentImage}
         onLoad={() => setIsLoading(false)}
