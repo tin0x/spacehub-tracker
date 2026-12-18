@@ -28,7 +28,15 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'cdn.arstechnica.net',
+      },
+      {
+        protocol: 'https',
         hostname: 'www.nasaspaceflight.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'spaceflightnow.com',
       },
       {
         protocol: 'https',

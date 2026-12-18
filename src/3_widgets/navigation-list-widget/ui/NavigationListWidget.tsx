@@ -13,7 +13,7 @@ const NavigationListWidget: React.FC = () => {
     <nav className="w-full">
       <ul className="flex h-dvh w-full flex-col items-start lg:h-auto lg:flex-row lg:items-center">
         {navigationData.map((item) => {
-          const isActive = pathname === item.link;
+          const isActive = pathname === item.link.split('?')[0];
 
           return (
             <li key={item.link}>
