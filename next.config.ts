@@ -20,6 +20,14 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
+        hostname: 'www.nasa.gov',
+      },
+      {
+        protocol: 'https',
+        hostname: 'spacepolicyonline.com'
+      },
+      {
+        protocol: 'https',
         hostname: 'assets.science.nasa.gov',
       },
       {

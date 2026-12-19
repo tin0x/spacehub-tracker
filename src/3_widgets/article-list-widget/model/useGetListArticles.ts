@@ -49,7 +49,7 @@ export const useGetListArticles = ({
 
       router.replace(`${pathname}?${cleanParams.toString()}`);
     }
-  }, [currentPage, ordering, rawPage, rawOrdering, searchParams, search, pageKey]);
+  }, [currentPage, ordering, rawPage, rawOrdering, searchParams, search, pageKey, router, pathname]);
 
   const articlesPreviews = initialData?.articlesPreviews;
   const isFetchLimitedArticles = articlesPreviews || pageKey !== 'home' ? skipToken : undefined;
