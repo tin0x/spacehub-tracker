@@ -8,7 +8,7 @@ const VideoPlayer: React.FC<VideoPlayerProps> = ({ className, video, fallback })
     return (
       <div className={cn('aspect-video w-full', className)}>
         <div className="relative h-full w-full">
-          <Image className="h-full w-full object-cover" type="video" src={fallback?.url} alt={fallback?.name} />
+          <Image className="h-full w-full object-cover" type="video" src={fallback?.url} alt={fallback?.name ?? 'launch'} />
           <div className="pointer-events-none absolute bottom-0 left-0 z-50 flex h-10 w-full items-center justify-center bg-black/30 p-2 backdrop-blur-sm sm:text-xl md:h-20">
             <p className="text-center">The source is temporarily unavailable.</p>
           </div>
