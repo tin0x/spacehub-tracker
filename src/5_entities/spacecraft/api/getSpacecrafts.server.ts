@@ -2,16 +2,11 @@ import { mapSpacecraftPreview } from '@entities/spacecraft/mappers/mapSpacecraft
 import { SpacecraftPreviewsDTOSchema } from '@entities/spacecraft/schemas/SpacecraftPreviewsDTOSchema';
 import type { SpacecraftPreviewArgs } from '@entities/spacecraft/types';
 import { spaceDevsApiUrls } from '@shared/constants/api';
+import normalizeSearchParams from '@shared/lib/utils/normalizeSearchParams';
 import 'server-only';
 
 const getSpacecrafts = async (params: SpacecraftPreviewArgs) => {
-  const normalizedParams = new URLSearchParams();
-
-  Object.entries(params).forEach(([key, value]) => {
-    if (value !== undefined) {
-      normalizedParams.set(key, String(value));
-    }
-  });
+  const normalizedParams = normalizeSearchParams(params);
 
   const response = await fetch(`${spaceDevsApiUrls.BASE}/spacecraft?${normalizedParams.toString()}`, {
     next: { revalidate: 300 },

@@ -6,6 +6,7 @@ export type AstronautPreviewArgs = {
   ordering: TypesOrdering;
   statusIds: number;
   search?: string;
+  mode?: string;
 };
 
 export type AstronautPreview = {

@@ -1,16 +1,8 @@
-import React from 'react';
-import { useGetDetailsAstronaut } from '@widgets/details-astronaut-widget/model/useGetDetailsAstronaut.ts';
-import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
-import Heading from '@shared/ui/heading/Heading.tsx';
-import DetailsAstronautSkeleton from '@shared/ui/skeletons/details-astronaut-skeleton/DetailsAstronautSkeleton.tsx';
 import { AstronautDetailsCard } from '@entities/astronaut';
+import type { Astronaut } from '@entities/astronaut/types';
+import Heading from '@shared/ui/heading/Heading.tsx';
 
-const DetailsAstronautWidget: React.FC = () => {
-  const { data, isLoading, isError, refetch } = useGetDetailsAstronaut();
-
-  if (isLoading) return <DetailsAstronautSkeleton />;
-  if (!data || isError) return <QueryPlaceholder type="error" onClick={refetch} />;
-
+const DetailsAstronautWidget = ({ initialData: data }: { initialData: Astronaut }) => {
   return (
     <section>
       <Heading className="mb-10 items-start" title={data?.basicInfo?.name || 'Astronaut'} />

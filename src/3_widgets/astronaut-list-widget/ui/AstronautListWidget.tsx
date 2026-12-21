@@ -1,14 +1,22 @@
-import React from 'react';
+'use client';
+
+import { AstronautPreviewList } from '@entities/astronaut';
+import type { AstronautPreviewArgs, AstronautPreviews } from '@entities/astronaut/types';
+import { ChangePage } from '@features/change-page';
 import Heading from '@shared/ui/heading/Heading.tsx';
-import { useGetAstronauts } from '@widgets/astronaut-list-widget/model/useGetAstronauts.ts';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
 import AstronautSkeleton from '@shared/ui/skeletons/astronaut-skeleton/AstronautSkeleton.tsx';
-import { AstronautPreviewList } from '@entities/astronaut';
-import { ChangePage } from '@features/change-page';
+import { useGetAstronauts } from '@widgets/astronaut-list-widget/model/useGetAstronauts.ts';
 import { ContentFilterWidget } from '@widgets/content-filter-widget';
 
-const AstronautListWidget: React.FC = () => {
-  const { data, totalCount, isEmpty, isLoading, isError, refetch } = useGetAstronauts();
+const AstronautListWidget = ({
+  initialArgs,
+  initialData,
+}: {
+  initialArgs: AstronautPreviewArgs;
+  initialData: AstronautPreviews;
+}) => {
+  const { data, totalCount, isEmpty, isLoading, isError, refetch } = useGetAstronauts({ initialArgs, initialData });
 
   const renderContent = () => {
     if (isLoading) return <AstronautSkeleton />;

@@ -1,10 +1,20 @@
 import { useGetAstronautsByNavigationQuery } from '@entities/astronaut/api/astronautApi.ts';
-import { useSearchParams } from 'react-router-dom';
+import type { AstronautPreviewArgs, AstronautPreviews } from '@entities/astronaut/types';
+import { skipToken } from '@reduxjs/toolkit/query';
 import { convertPageToOffset } from '@shared/lib/utils/convertPageToOffset.ts';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
-export const useGetAstronauts = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+export const useGetAstronauts = ({
+  initialArgs,
+  initialData,
+}: {
+  initialArgs: AstronautPreviewArgs;
+  initialData: AstronautPreviews;
+}) => {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
 
   // raw params
   const rawOrdering = searchParams.get('ordering');
@@ -43,34 +53,43 @@ export const useGetAstronauts = () => {
     const hasTrashKeys = Array.from(searchParams.keys()).some((key) => !PARAMS_KEYS.includes(key));
 
     if (isOrderingInvalid || isStatusIdsInvalid || isPageInvalid || hasTrashKeys) {
-      setSearchParams(
-        () => {
-          const cleanParams = new URLSearchParams();
-          cleanParams.set('ordering', ordering);
-          cleanParams.set('status_ids', statusIds.toString());
-          cleanParams.set('page', page.toString());
+      const cleanParams = new URLSearchParams();
+      cleanParams.set('ordering', ordering);
+      cleanParams.set('status_ids', statusIds.toString());
+      cleanParams.set('page', page.toString());
 
-          if (search) cleanParams.set('search', search);
-          return cleanParams;
-        },
-        { replace: true },
-      );
+      if (search) cleanParams.set('search', search);
+
+      router.replace(`${pathname}?${cleanParams}`);
     }
-  }, [ordering, page, rawOrdering, rawPage, rawStatusIds, search, searchParams, setSearchParams, statusIds]);
+  }, [ordering, page, pathname, rawOrdering, rawPage, rawStatusIds, router, search, searchParams, statusIds]);
 
-  const { data, isLoading, isFetching, isError, refetch } = useGetAstronautsByNavigationQuery({
-    limit: itemsPerPage,
-    offset,
-    ordering,
-    statusIds,
-    search,
-  });
+  const isInitialArgs =
+    initialArgs.statusIds === statusIds &&
+    initialArgs.limit === itemsPerPage &&
+    initialArgs.offset === offset &&
+    initialArgs.ordering === ordering &&
+    (initialArgs.search ?? '') === search;
+
+  const { data, isLoading, isFetching, isError, refetch } = useGetAstronautsByNavigationQuery(
+    isInitialArgs
+      ? skipToken
+      : {
+          limit: itemsPerPage,
+          offset,
+          ordering,
+          statusIds,
+          search,
+        },
+  );
+
+  const astronauts = isInitialArgs ? initialData : data;
 
   return {
-    data: data?.results || [],
-    isEmpty: data?.results?.length === 0,
-    totalCount: data?.count || 0,
-    isLoading: isLoading || isFetching,
+    data: astronauts?.results || [],
+    isEmpty: astronauts?.results?.length === 0,
+    totalCount: astronauts?.count || 0,
+    isLoading: isInitialArgs ? false : isLoading || isFetching,
     isError,
     refetch,
   };
