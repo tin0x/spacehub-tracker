@@ -4,6 +4,8 @@ export type SpacecraftPreviewArgs = {
   status: number;
   ordering: string;
   search?: string;
+  is_placeholder?: boolean;
+  mode?: string;
 };
 
 export type SpacecraftPreviews = {

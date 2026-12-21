@@ -1,10 +1,20 @@
 import { useGetSpacecraftByNavigationQuery } from '@entities/spacecraft/api/spacecraftApi.ts';
-import { useSearchParams } from 'react-router-dom';
+import type { SpacecraftPreviewArgs, SpacecraftPreviews } from '@entities/spacecraft/types';
+import { skipToken } from '@reduxjs/toolkit/query';
 import { convertPageToOffset } from '@shared/lib/utils/convertPageToOffset.ts';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
-export const useGetSpacecraftsPreview = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+export const useGetSpacecraftsPreview = ({
+  initialArgs,
+  initialData,
+}: {
+  initialArgs: SpacecraftPreviewArgs;
+  initialData: SpacecraftPreviews;
+}) => {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const router = useRouter();
 
   // raw params
   const rawPage = searchParams.get('page');
@@ -31,35 +41,42 @@ export const useGetSpacecraftsPreview = () => {
     const hasTrashKeys = Array.from(searchParams.keys()).some((key) => !PARAM_KEYS.includes(key));
 
     if (isPageInvalid || isStatusInvalid || isOrderingInvalid || hasTrashKeys) {
-      setSearchParams(
-        () => {
-          const cleanParams = new URLSearchParams();
-          cleanParams.set('ordering', ordering);
-          cleanParams.set('status', status.toString());
-          cleanParams.set('page', currentPage.toString());
+      const cleanParams = new URLSearchParams(searchParams);
 
-          if (search) cleanParams.set('search', search);
+      cleanParams.set('ordering', ordering);
+      cleanParams.set('status', status.toString());
+      cleanParams.set('page', currentPage.toString());
 
-          return cleanParams;
-        },
-        { replace: true },
-      );
+      router.replace(`${pathname}?${cleanParams}`);
     }
-  }, [setSearchParams, rawPage, rawStatus, currentPage, status, ordering, rawOrdering, searchParams, search]);
+  }, [rawPage, rawStatus, currentPage, status, ordering, rawOrdering, searchParams, search, router, pathname]);
 
-  const { data, isLoading, isFetching, isError, refetch } = useGetSpacecraftByNavigationQuery({
-    limit: itemsPerPage,
-    offset,
-    status,
-    ordering,
-    search,
-  });
+  const isInitialArgs =
+    initialArgs.status === status &&
+    initialArgs.limit === itemsPerPage &&
+    initialArgs.ordering === ordering &&
+    initialArgs.offset === offset &&
+    (initialArgs.search ?? '') === search;
+
+  const { data, isLoading, isFetching, isError, refetch } = useGetSpacecraftByNavigationQuery(
+    isInitialArgs
+      ? skipToken
+      : {
+          limit: itemsPerPage,
+          offset,
+          status,
+          ordering,
+          search,
+        },
+  );
+
+  const spacecrafts = isInitialArgs ? initialData : data;
 
   return {
-    data: data?.results ?? [],
-    totalCount: data?.count ?? 0,
-    isEmpty: data?.results?.length === 0,
-    isLoading: isLoading || isFetching,
+    data: spacecrafts?.results ?? [],
+    totalCount: spacecrafts?.count ?? 0,
+    isEmpty: spacecrafts?.results?.length === 0,
+    isLoading: isInitialArgs ? false : isLoading || isFetching,
     isError,
     refetch,
   };

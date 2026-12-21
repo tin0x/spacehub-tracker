@@ -1,6 +1,8 @@
 export type ArticlePreviewArgs = {
   limit: string;
   ordering: string;
+  offset?: number;
+  search?: string;
 };
 
 export type ArticleFilteredPreviewArgs = {

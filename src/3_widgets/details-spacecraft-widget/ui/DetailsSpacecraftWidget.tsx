@@ -1,16 +1,8 @@
-import React from 'react';
-import Heading from '@shared/ui/heading/Heading.tsx';
-import { useGetDetailsSpacecraft } from '@widgets/details-spacecraft-widget/model/useGetDetailsSpacecraft.ts';
-import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
-import DetailsSpacecraftSkeleton from '@shared/ui/skeletons/details-spacecraft-skeleton/DetailsSpacecraftSkeleton.tsx';
 import { SpacecraftDetailsCard } from '@entities/spacecraft';
+import type { CurrentSpacecraft } from '@entities/spacecraft/types';
+import Heading from '@shared/ui/heading/Heading.tsx';
 
-const DetailsSpacecraftWidget: React.FC = () => {
-  const { data, isLoading, isError, refetch } = useGetDetailsSpacecraft();
-
-  if (isLoading) return <DetailsSpacecraftSkeleton />;
-  if (!data || isError) return <QueryPlaceholder type="error" onClick={refetch} />;
-
+const DetailsSpacecraftWidget = ({ initialData: data }: { initialData: CurrentSpacecraft }) => {
   return (
     <section>
       <Heading className="mb-10 items-start" title={data.basicInfo.name || data.config.name} />

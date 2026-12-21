@@ -8,6 +8,7 @@ const getArticlesPreviews = async (args: ArticlePreviewArgs) => {
   const params = new URLSearchParams({
     limit: args.limit,
     ordering: args.ordering,
+    
   });
 
   const response = await fetch(`${newsApiUrls.BASE}/articles?${params.toString()}`, {

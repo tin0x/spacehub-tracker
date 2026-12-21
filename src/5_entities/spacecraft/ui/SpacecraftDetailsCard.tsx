@@ -1,8 +1,8 @@
-import React from 'react';
 import type { SpacecraftDetailsCardProps } from '@entities/spacecraft/types.ts';
+import { formatDate } from '@shared/lib/utils/formatDate.ts';
 import Image from '@shared/ui/image/Image.tsx';
 import InfoTable from '@shared/ui/info-table/InfoTable.tsx';
-import { formatDate } from '@shared/lib/utils/formatDate.ts';
+import React from 'react';
 
 const SpacecraftDetailsCard: React.FC<SpacecraftDetailsCardProps> = ({ spacecraft }) => {
   const { basicInfo, config } = spacecraft;
@@ -29,11 +29,11 @@ const SpacecraftDetailsCard: React.FC<SpacecraftDetailsCardProps> = ({ spacecraf
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col items-center justify-between gap-10 sm:flex-row">
-        <div className="flex-1">
+        <div className="relative aspect-square flex-1">
           <Image
-            className="aspect-square"
             type="spacecraft"
             isRadius
+            fill
             src={basicInfo.image.url}
             alt={basicInfo.image.name}
           />

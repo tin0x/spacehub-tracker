@@ -1,13 +1,24 @@
-import React from 'react';
-import { useGetSpacecraftsPreview } from '@widgets/spacecraft-list-widget/model/useGetSpacecraftsPreview.ts';
-import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
-import Heading from '@shared/ui/heading/Heading.tsx';
-import SpacecraftsSkeleton from '@shared/ui/skeletons/spacecraft-skeleton/SpacecraftsSkeleton.tsx';
-import { SpacecraftPreviewList } from '@entities/spacecraft';
-import { ChangePage } from '@features/change-page';
+'use client';
 
-const SpacecraftListWidget: React.FC = () => {
-  const { data, totalCount, isLoading, isEmpty, isError, refetch } = useGetSpacecraftsPreview();
+import { SpacecraftPreviewList } from '@entities/spacecraft';
+import type { SpacecraftPreviewArgs, SpacecraftPreviews } from '@entities/spacecraft/types';
+import { ChangePage } from '@features/change-page';
+import Heading from '@shared/ui/heading/Heading.tsx';
+import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
+import SpacecraftsSkeleton from '@shared/ui/skeletons/spacecraft-skeleton/SpacecraftsSkeleton.tsx';
+import { useGetSpacecraftsPreview } from '@widgets/spacecraft-list-widget/model/useGetSpacecraftsPreview.ts';
+
+const SpacecraftListWidget = ({
+  initialArgs,
+  initialData,
+}: {
+  initialArgs: SpacecraftPreviewArgs;
+  initialData: SpacecraftPreviews;
+}) => {
+  const { data, totalCount, isLoading, isEmpty, isError, refetch } = useGetSpacecraftsPreview({
+    initialArgs,
+    initialData,
+  });
 
   const renderContent = () => {
     if (isLoading) return <SpacecraftsSkeleton />;

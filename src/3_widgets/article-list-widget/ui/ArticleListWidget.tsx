@@ -10,7 +10,7 @@ import { useGetListArticles } from '@widgets/article-list-widget/model/useGetLis
 import type { ArticleListWidgetProps } from '@widgets/article-list-widget/types.ts';
 import React from 'react';
 
-const ArticleListWidget: React.FC<ArticleListWidgetProps> = ({ pageKey, initialData }) => {
+const ArticleListWidget: React.FC<ArticleListWidgetProps> = ({ pageKey, initialData, initialArgs }) => {
   const {
     data: articles,
     totalCount,
@@ -18,7 +18,7 @@ const ArticleListWidget: React.FC<ArticleListWidgetProps> = ({ pageKey, initialD
     isLoading,
     isError,
     handleGoHome,
-  } = useGetListArticles({ pageKey, initialData });
+  } = useGetListArticles({ pageKey, initialData, initialArgs });
 
   const renderContent = () => {
     if (isLoading) return <ArticleSkeleton count={10} />;

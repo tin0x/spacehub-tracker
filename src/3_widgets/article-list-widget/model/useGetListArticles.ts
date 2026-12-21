@@ -1,5 +1,5 @@
 import { useGetArticlesByNavigationQuery, useGetLimitedArticlesQuery } from '@entities/news/api/newsApi.ts';
-import type { ArticlePreview } from '@entities/news/types';
+import type { ArticlePreview, ArticlePreviewArgs } from '@entities/news/types';
 import { skipToken } from '@reduxjs/toolkit/query';
 import { convertPageToOffset } from '@shared/lib/utils/convertPageToOffset.ts';
 import type { ArticleListWidgetProps } from '@widgets/article-list-widget/types.ts';
@@ -9,9 +9,11 @@ import { useEffect } from 'react';
 export const useGetListArticles = ({
   pageKey,
   initialData,
+  initialArgs,
 }: {
   pageKey: ArticleListWidgetProps['pageKey'];
   initialData: { articlesPreviews?: ArticlePreview[] };
+  initialArgs: ArticlePreviewArgs;
 }) => {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -53,36 +55,48 @@ export const useGetListArticles = ({
 
   const articlesPreviews = initialData?.articlesPreviews;
   const isFetchLimitedArticles = articlesPreviews || pageKey !== 'home' ? skipToken : undefined;
-
   const limitedArticles = useGetLimitedArticlesQuery(isFetchLimitedArticles);
 
+  const isInitialArgs =
+    initialArgs?.limit === itemsPerPage.toString() &&
+    initialArgs.offset === offset &&
+    initialArgs.ordering === ordering &&
+    (initialArgs.search ?? '') === search;
+
   const articlesByNavigation = useGetArticlesByNavigationQuery(
-    pageKey === 'news'
-      ? {
+    isInitialArgs || pageKey !== 'news'
+      ? skipToken
+      : {
           offset,
           limit: itemsPerPage,
           ordering,
           search,
-        }
-      : skipToken,
+        },
   );
 
-  const data = pageKey === 'news' ? articlesByNavigation.data?.results : (articlesPreviews ?? limitedArticles.data);
-  const length =
+  const data =
     pageKey === 'news'
-      ? articlesByNavigation?.data?.results.length
-      : (articlesPreviews?.length ?? limitedArticles?.data?.length);
-  const isLoading = pageKey === 'news' ? articlesByNavigation.isLoading : limitedArticles.isLoading;
-  const isFetching = pageKey === 'news' ? articlesByNavigation.isFetching : limitedArticles.isFetching;
-  const isError = pageKey === 'news' ? articlesByNavigation.isError : limitedArticles.isError;
+      ? isInitialArgs
+        ? articlesPreviews
+        : articlesByNavigation.data?.results
+      : (articlesPreviews ?? limitedArticles.data);
+
+  const length = data?.length;
+
+  const isLoading =
+    pageKey === 'news'
+      ? !isInitialArgs && (articlesByNavigation.isLoading || articlesByNavigation.isFetching)
+      : !articlesPreviews && (limitedArticles.isLoading || limitedArticles.isFetching);
+
+  const isError = pageKey === 'news' ? !isInitialArgs && articlesByNavigation.isError : limitedArticles.isError;
 
   const handleGoHome = () => router.push('/');
 
   return {
-    data: data || [],
+    data: data ?? [],
     totalCount: articlesByNavigation.data?.count ?? 0,
     isEmpty: length === 0,
-    isLoading: articlesPreviews ? false : isLoading || isFetching,
+    isLoading,
     isError,
     handleGoHome,
   };
