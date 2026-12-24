@@ -1,16 +1,8 @@
-import React from 'react';
-import { useGetDetailsAgency } from '@widgets/details-agency-widget/model/useGetDetailsAgency.ts';
-import Heading from '@shared/ui/heading/Heading.tsx';
-import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
-import DetailsAgencySkeleton from '@shared/ui/skeletons/details-agency-skeleton/DetailsAgencySkeleton.tsx';
 import { AgencyDetailsCard } from '@entities/agency';
+import type { CurrentAgency } from '@entities/agency/types';
+import Heading from '@shared/ui/heading/Heading.tsx';
 
-const DetailsAgencyWidget: React.FC = () => {
-  const { data, isLoading, isError, refetch } = useGetDetailsAgency();
-
-  if (isLoading) return <DetailsAgencySkeleton />;
-  if (!data || isError) return <QueryPlaceholder type="error" onClick={refetch} />;
-
+const DetailsAgencyWidget = ({ initialData: data }: { initialData: CurrentAgency }) => {
   return (
     <section>
       <Heading className="mb-10 items-start" title={data.name} />

@@ -1,7 +1,7 @@
-import React from 'react';
 import type { AgencyDetailsCardProps } from '@entities/agency/types.ts';
 import Image from '@shared/ui/image/Image.tsx';
 import InfoTable from '@shared/ui/info-table/InfoTable.tsx';
+import React from 'react';
 
 const AgencyDetailsCard: React.FC<AgencyDetailsCardProps> = ({ agency }) => {
   const descriptionDetails = [
@@ -18,14 +18,8 @@ const AgencyDetailsCard: React.FC<AgencyDetailsCardProps> = ({ agency }) => {
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col items-center justify-between gap-10 md:flex-row">
-        <div className="flex-1">
-          <Image
-            className="aspect-square object-contain"
-            type="agency"
-            isRadius
-            src={agency.logo.url}
-            alt={agency.logo.name}
-          />
+        <div className="aspect-square flex-1">
+          <Image className='object-contain' type="agency" isRadius fill src={agency.logo.url} alt={agency.logo.name} />
         </div>
         <div className="flex-1 text-justify text-xl">
           <p>{agency.description}</p>

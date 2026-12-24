@@ -1,10 +1,20 @@
 import { useGetAgenciesByNavigationQuery } from '@entities/agency/api/agencyApi.ts';
-import { useSearchParams } from 'react-router-dom';
+import type { AgencyPreviewArgs, AgencyPreviews } from '@entities/agency/types';
+import { skipToken } from '@reduxjs/toolkit/query';
 import { convertPageToOffset } from '@shared/lib/utils/convertPageToOffset.ts';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 
-export const useGetAgencies = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
+export const useGetAgencies = ({
+  initialArgs,
+  initialData,
+}: {
+  initialArgs: AgencyPreviewArgs;
+  initialData: AgencyPreviews;
+}) => {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
 
   // raw params
   const rawOrdering = searchParams.get('ordering');
@@ -42,34 +52,44 @@ export const useGetAgencies = () => {
     const hasTrashKeys = Array.from(searchParams.keys()).some((key) => !PARAMS_KEYS.includes(key));
 
     if (isOrderingInvalid || isTypeIdInvalid || isPageInvalid || hasTrashKeys) {
-      setSearchParams(
-        () => {
-          const cleanParams = new URLSearchParams();
-          cleanParams.set('ordering', ordering);
-          cleanParams.set('type__id', typeId.toString());
-          cleanParams.set('page', page.toString());
+      const cleanParams = new URLSearchParams();
 
-          if (search) cleanParams.set('search', search);
-          return cleanParams;
-        },
-        { replace: true },
-      );
+      cleanParams.set('ordering', ordering);
+      cleanParams.set('type__id', typeId.toString());
+      cleanParams.set('page', page.toString());
+
+      if (search) cleanParams.set('search', search);
+
+      router.replace(`${pathname}?${cleanParams.toString()}`);
     }
-  }, [ordering, page, rawOrdering, rawPage, rawTypeId, search, searchParams, setSearchParams, typeId]);
+  }, [ordering, page, pathname, rawOrdering, rawPage, rawTypeId, router, search, searchParams, typeId]);
 
-  const { data, isLoading, isFetching, isError, refetch } = useGetAgenciesByNavigationQuery({
-    offset,
-    limit: itemsPerPage,
-    typeId,
-    ordering,
-    search,
-  });
+  const isInitialArgs =
+    initialArgs.limit === itemsPerPage &&
+    initialArgs.offset === offset &&
+    initialArgs.ordering === ordering &&
+    initialArgs.typeId === typeId &&
+    (initialArgs.search ?? '') === search;
+
+  const { data, isLoading, isFetching, isError, refetch } = useGetAgenciesByNavigationQuery(
+    isInitialArgs
+      ? skipToken
+      : {
+          offset,
+          limit: itemsPerPage,
+          typeId,
+          ordering,
+          search,
+        },
+  );
+
+  const agencies = isInitialArgs ? initialData : data;
 
   return {
-    data: data?.results ?? [],
-    totalCount: data?.count ?? 0,
-    isEmpty: data?.results.length === 0,
-    isLoading: isLoading || isFetching,
+    data: agencies?.results ?? [],
+    totalCount: agencies?.count ?? 0,
+    isEmpty: agencies?.results.length === 0,
+    isLoading: isInitialArgs ? false : isLoading || isFetching,
     isError,
     refetch,
   };

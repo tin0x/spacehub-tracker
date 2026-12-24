@@ -1,13 +1,21 @@
-import React from 'react';
+'use client';
+
+import { AgencyPreviewList } from '@entities/agency';
+import type { AgencyPreviewArgs, AgencyPreviews } from '@entities/agency/types';
+import { ChangePage } from '@features/change-page';
 import Heading from '@shared/ui/heading/Heading.tsx';
-import { useGetAgencies } from '@widgets/agency-list-widget/model/useGetAgencies.ts';
 import QueryPlaceholder from '@shared/ui/query-placeholder/QueryPlaceholder.tsx';
 import AgencySkeleton from '@shared/ui/skeletons/agency-skeleton/AgencySkeleton.tsx';
-import { AgencyPreviewList } from '@entities/agency';
-import { ChangePage } from '@features/change-page';
+import { useGetAgencies } from '@widgets/agency-list-widget/model/useGetAgencies.ts';
 
-const AgencyListWidget: React.FC = () => {
-  const { data, totalCount, isEmpty, isLoading, isError, refetch } = useGetAgencies();
+const AgencyListWidget = ({
+  initialArgs,
+  initialData,
+}: {
+  initialArgs: AgencyPreviewArgs;
+  initialData: AgencyPreviews;
+}) => {
+  const { data, totalCount, isEmpty, isLoading, isError, refetch } = useGetAgencies({ initialArgs, initialData });
 
   const renderContent = () => {
     if (isLoading) return <AgencySkeleton />;

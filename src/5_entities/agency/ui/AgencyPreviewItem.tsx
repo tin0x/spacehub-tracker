@@ -1,13 +1,13 @@
-import React from 'react';
 import type { AgencyPreviewItemProps } from '@entities/agency/types.ts';
-import { Link } from 'react-router-dom';
 import Image from '@shared/ui/image/Image.tsx';
+import Link from 'next/link';
+import React from 'react';
 
 const AgencyPreviewItem: React.FC<AgencyPreviewItemProps> = ({ id, name, country, imageUrl, imageAlt }) => {
   return (
     <Link
       className="group flex flex-col gap-4 rounded-lg p-4 transition-colors duration-200 ease-in-out hover:bg-white/5"
-      to={`/agencies/${id}`}
+      href={`/agencies/${id}`}
     >
       <div className="rounded-custom-md h-70 overflow-hidden">
         <Image

@@ -4,6 +4,7 @@ export type AgencyPreviewArgs = {
   ordering: string;
   typeId: number;
   search?: string;
+  mode?: string;
 };
 
 export type AgencyPreview = {
