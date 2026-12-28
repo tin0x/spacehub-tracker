@@ -13,6 +13,7 @@ const AgencyPreviewItem: React.FC<AgencyPreviewItemProps> = ({ id, name, country
         <Image
           src={imageUrl}
           alt={imageAlt}
+          sizes='(max-width:640px) 50vw, 30vw'
           type="agency"
           className="rounded-custom-md h-full w-full object-contain object-top transition-transform duration-300 group-hover:scale-105"
         />

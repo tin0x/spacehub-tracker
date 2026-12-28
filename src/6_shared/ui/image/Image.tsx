@@ -7,7 +7,7 @@ import NextImage from 'next/image';
 import React, { useState } from 'react';
 import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
 
-const Image: React.FC<ImageProps> = ({ className, type, src, alt, isRadius, ...rest }) => {
+const Image: React.FC<ImageProps> = ({ className, type, sizes, src, alt, isRadius, ...rest }) => {
   const [hasError, setHasError] = useState(false);
   const [isLoading, setIsLoading] = useState(!!src);
   const currentImage = hasError || !src ? stubs[type] : src;
@@ -25,6 +25,7 @@ const Image: React.FC<ImageProps> = ({ className, type, src, alt, isRadius, ...r
         className={cn('object-cover', { 'rounded-custom-md': isRadius }, className)}
         fill
         alt={alt}
+        sizes={sizes}
         src={currentImage}
         onLoad={() => setIsLoading(false)}
         onError={() => {

@@ -18,8 +18,8 @@ const AgencyDetailsCard: React.FC<AgencyDetailsCardProps> = ({ agency }) => {
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col items-center justify-between gap-10 md:flex-row">
-        <div className="aspect-square flex-1">
-          <Image className='object-contain' type="agency" isRadius fill src={agency.logo.url} alt={agency.logo.name} />
+        <div className="relative w-full aspect-square flex-1">
+          <Image className='object-contain' type="agency" sizes='(max-width:768px) 100vw, 50vw' isRadius fill src={agency.logo.url} alt={agency.logo.name} />
         </div>
         <div className="flex-1 text-justify text-xl">
           <p>{agency.description}</p>

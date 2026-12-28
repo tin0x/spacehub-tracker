@@ -1,4 +1,9 @@
-import { baseSpaceDevsApi } from '@shared/api/baseSpaceDevsApi.ts';
+import { mapCurrentLaunch } from '@entities/launch/mappers/mapCurrentLaunch.ts';
+import { mapLaunchPreview } from '@entities/launch/mappers/mapLaunchPreview.ts';
+import { mapUpcomingLaunch } from '@entities/launch/mappers/mapUpcomingLaunch.ts';
+import { CurrentLaunchDTOSchema } from '@entities/launch/schemas/CurrentLaunchDTOSchema.ts';
+import { LaunchPreviewsDTOSchema } from '@entities/launch/schemas/LaunchPreviewsDTOSchema.ts';
+import { UpcomingLaunchesDTOSchema } from '@entities/launch/schemas/UpcomingLaunchesDTOSchema.ts';
 import type {
   CurrentLaunch,
   CurrentLaunchArgs,
@@ -6,12 +11,7 @@ import type {
   LaunchPreviewArgs,
   UpcomingLaunch,
 } from '@entities/launch/types.ts';
-import { mapLaunchPreview } from '@entities/launch/mappers/mapLaunchPreview.ts';
-import { mapUpcomingLaunch } from '@entities/launch/mappers/mapUpcomingLaunch.ts';
-import { mapCurrentLaunch } from '@entities/launch/mappers/mapCurrentLaunch.ts';
-import { LaunchPreviewsDTOSchema } from '@entities/launch/schemas/LaunchPreviewsDTOSchema.ts';
-import { CurrentLaunchDTOSchema } from '@entities/launch/schemas/CurrentLaunchDTOSchema.ts';
-import { UpcomingLaunchesDTOSchema } from '@entities/launch/schemas/UpcomingLaunchesDTOSchema.ts';
+import baseSpaceDevsApi from '@shared/api/baseSpaceDevsApi.ts';
 
 const launchApi = baseSpaceDevsApi.injectEndpoints({
   endpoints: (build) => ({

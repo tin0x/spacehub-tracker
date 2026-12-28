@@ -25,7 +25,7 @@ const ArticleDetailsCard: React.FC<ArticleDetailsCardProps> = ({
         </div>
       </div>
       <div className="aspect-video w-full overflow-hidden">
-        <Image type="article" alt={imageAlt} src={imageUrl} />
+        <Image type="article" alt={imageAlt} src={imageUrl} sizes='(max-width: 1278px) 100vw, 50vw' />
       </div>
       <div className="w-full">
         <p className="text-text-primary text-justify text-lg italic sm:text-xl">{description}</p>

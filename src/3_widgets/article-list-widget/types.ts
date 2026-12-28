@@ -5,7 +5,7 @@ export type ArticleListWidgetProps = {
   initialData: {
     articlesPreviews?: ArticlePreview[];
   };
-  initialArgs: ArticlePreviewArgs;
+  initialArgs?: ArticlePreviewArgs;
 };
 
 export type CustomTitlesKeys = ArticleListWidgetProps['pageKey'];

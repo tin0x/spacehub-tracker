@@ -32,7 +32,7 @@ export const useGetInfoUpcomingLaunch = ({ initialData }: { initialData?: Upcomi
     if (hasTrashKeys) {
       router.replace(pathname);
     }
-  }, [searchParams]);
+  }, [pathname, router, searchParams]);
 
   const handleGoHome = () => router.push('/');
 

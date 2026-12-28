@@ -1,8 +1,8 @@
 import type { ArticleItemProps } from '@entities/news/types.ts';
-import React from 'react';
 import { formatDate } from '@shared/lib/utils/formatDate.ts';
 import Image from '@shared/ui/image/Image.tsx';
 import Link from 'next/link';
+import React from 'react';
 
 const ArticlePreviewItem: React.FC<ArticleItemProps> = ({ id, title, imageURL, description, published, updated }) => {
   const isUpdated = updated && new Date(updated).getTime() - new Date(published).getTime() > 60 * 1000;
@@ -24,6 +24,7 @@ const ArticlePreviewItem: React.FC<ArticleItemProps> = ({ id, title, imageURL, d
       </div>
       <div className="rounded-custom-md h-30 w-full shrink-0 overflow-hidden sm:h-37.5 sm:w-60 md:w-75">
         <Image
+          sizes="(max-width:640px) 80vw, 30vw"
           type="article"
           src={imageURL}
           alt={title}

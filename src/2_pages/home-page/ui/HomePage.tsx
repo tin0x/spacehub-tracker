@@ -15,6 +15,11 @@ const initialArgs = {
   },
 };
 
+const getNearestLaunch = <T extends { timer: number }>(launches: T[]) => {
+  const now = Date.now();
+  return launches.find((launch) => now < launch.timer) ?? launches[0];
+};
+
 const HomePage = async () => {
   const [rawUpcomingLaunch, rawArticlesPreviews] = await Promise.allSettled([
     getUpcomingLaunch(initialArgs.upcomingLaunch),
@@ -23,7 +28,7 @@ const HomePage = async () => {
 
   const upcomingLaunch =
     rawUpcomingLaunch.status === 'fulfilled'
-      ? (rawUpcomingLaunch.value.find((launch) => Date.now() < launch.timer) ?? rawUpcomingLaunch.value[0])
+      ? getNearestLaunch(rawUpcomingLaunch.value)
       : undefined;
 
   const articlesPreviews = rawArticlesPreviews.status === 'fulfilled' ? rawArticlesPreviews.value : undefined;

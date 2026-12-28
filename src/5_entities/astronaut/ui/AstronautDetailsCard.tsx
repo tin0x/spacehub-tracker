@@ -1,8 +1,8 @@
-import React from 'react';
 import type { AstronautDetailsCardProps } from '@entities/astronaut/types.ts';
+import { formatDate } from '@shared/lib/utils/formatDate.ts';
 import Image from '@shared/ui/image/Image.tsx';
 import InfoTable from '@shared/ui/info-table/InfoTable.tsx';
-import { formatDate } from '@shared/lib/utils/formatDate.ts';
+import React from 'react';
 
 const AstronautDetailsCard: React.FC<AstronautDetailsCardProps> = ({ astronaut }) => {
   const { basicInfo, careerInfo } = astronaut;
@@ -34,6 +34,7 @@ const AstronautDetailsCard: React.FC<AstronautDetailsCardProps> = ({ astronaut }
         <div className="relative aspect-square w-full md:flex-1">
           <Image
             type="astronaut"
+            sizes="(max-width:768px) 100vw, 50vw"
             isRadius
             fill
             src={basicInfo.image.url}

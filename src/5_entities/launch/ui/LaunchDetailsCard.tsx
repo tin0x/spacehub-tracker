@@ -1,11 +1,11 @@
-import React from 'react';
 import type { LaunchDetailsCardProps } from '@entities/launch/types.ts';
-import VideoPlayer from '@shared/ui/video-player/VideoPlayer.tsx';
-import Image from '@shared/ui/image/Image.tsx';
 import RocketIcon from '@shared/assets/icons/rocket.svg';
 import StationIcon from '@shared/assets/icons/space-station.svg';
 import { cn } from '@shared/lib/utils/cn.ts';
-import Link from 'next/link'
+import Image from '@shared/ui/image/Image.tsx';
+import VideoPlayer from '@shared/ui/video-player/VideoPlayer.tsx';
+import Link from 'next/link';
+import React from 'react';
 
 const LaunchDetailsCard: React.FC<LaunchDetailsCardProps> = ({ launch }) => {
   if (!launch) return;
@@ -56,7 +56,13 @@ const LaunchDetailsCard: React.FC<LaunchDetailsCardProps> = ({ launch }) => {
           >
             <div className="flex min-w-0 items-center gap-4">
               <div className="h-10 w-10">
-                <Image className="object-contain" type="agency" src={provider.logo} alt={provider.name} />
+                <Image
+                  className="object-contain"
+                  type="agency"
+                  sizes="(max-width:1300px) 90vw, 50vw"
+                  src={provider.logo}
+                  alt={provider.name}
+                />
               </div>
               <div className="min-w-0">
                 <p className="text-text-primary truncate font-semibold">{provider.name}</p>

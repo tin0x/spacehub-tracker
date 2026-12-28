@@ -1,5 +1,3 @@
-import { baseNewsApi } from '@shared/api/baseNewsApi.ts';
-
 import { mapArticlePreview } from '@entities/news/mappers/mapArticlePreview.ts';
 import { mapCurrentArticle } from '@entities/news/mappers/mapCurrentArticle.ts';
 import { ArticlePreviewsDTOSchema } from '@entities/news/schemas/ArticlePreviewsDTOSchema.ts';
@@ -11,6 +9,7 @@ import type {
   CurrentArticle,
   CurrentArticleArgs,
 } from '@entities/news/types.ts';
+import baseNewsApi from '@shared/api/baseNewsApi.ts';
 
 const newsApi = baseNewsApi.injectEndpoints({
   endpoints: (build) => ({

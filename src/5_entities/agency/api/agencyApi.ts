@@ -1,4 +1,4 @@
-import { baseSpaceDevsApi } from '@shared/api/baseSpaceDevsApi.ts';
+import baseSpaceDevsApi from '@shared/api/baseSpaceDevsApi.ts';
 import type { AgencyPreviewArgs, AgencyPreviews, CurrentAgency, CurrentAgencyArgs } from '@entities/agency/types.ts';
 import { mapAgencyPreview } from '@entities/agency/mappers/mapAgencyPreview.ts';
 import { mapCurrentAgency } from '@entities/agency/mappers/mapCurrentAgency.ts';

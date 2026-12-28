@@ -13,6 +13,7 @@ const LaunchPreviewItem: React.FC<LaunchPreviewItemProps> = ({ launchId, image, 
         <Image
           className="rounded-custom-md transition-transform duration-300 group-hover:scale-105"
           type="launch"
+          sizes="(max-width:640px) 50vw, 30vw"
           src={image}
           alt={name}
         />

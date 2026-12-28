@@ -9,6 +9,7 @@ export const useChangePage = (totalCount: number, itemsPerPage: number) => {
   const [windowWidth, setWindowWidth] = useState(0);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setWindowWidth(window.innerWidth);
   }, []);
 

@@ -1,4 +1,4 @@
-import { baseSpaceDevsApi } from '@shared/api/baseSpaceDevsApi.ts';
+import baseSpaceDevsApi from '@shared/api/baseSpaceDevsApi.ts';
 import type { Astronaut, AstronautArgs, AstronautPreviewArgs, AstronautPreviews } from '@entities/astronaut/types.ts';
 import { mapAstronautPreview } from '@entities/astronaut/mappers/mapAstronautPreview.ts';
 import { mapAstronaut } from '@entities/astronaut/mappers/mapAstronaut.ts';

@@ -1,14 +1,14 @@
-import { baseSpaceDevsApi } from '@shared/api/baseSpaceDevsApi.ts';
+import { mapCurrentSpacecraft } from '@entities/spacecraft/mappers/mapCurrentSpacecraft.ts';
+import { mapSpacecraftPreview } from '@entities/spacecraft/mappers/mapSpacecraftPreview.ts';
+import { CurrentSpacecraftDTOSchema } from '@entities/spacecraft/schemas/CurrentSpacecraftDTOSchema.ts';
+import { SpacecraftPreviewsDTOSchema } from '@entities/spacecraft/schemas/SpacecraftPreviewsDTOSchema.ts';
 import type {
   CurrentSpacecraft,
   CurrentSpacecraftArgs,
   SpacecraftPreviewArgs,
   SpacecraftPreviews,
 } from '@entities/spacecraft/types.ts';
-import { mapSpacecraftPreview } from '@entities/spacecraft/mappers/mapSpacecraftPreview.ts';
-import { mapCurrentSpacecraft } from '@entities/spacecraft/mappers/mapCurrentSpacecraft.ts';
-import { SpacecraftPreviewsDTOSchema } from '@entities/spacecraft/schemas/SpacecraftPreviewsDTOSchema.ts';
-import { CurrentSpacecraftDTOSchema } from '@entities/spacecraft/schemas/CurrentSpacecraftDTOSchema.ts';
+import baseSpaceDevsApi from '@shared/api/baseSpaceDevsApi.ts';
 
 const spacecraftApi = baseSpaceDevsApi.injectEndpoints({
   endpoints: (build) => ({

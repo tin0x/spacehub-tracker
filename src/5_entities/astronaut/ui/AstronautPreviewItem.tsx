@@ -13,6 +13,7 @@ const AstronautPreviewItem: React.FC<AstronautPreviewItemProps> = ({ id, imageUr
         <Image
           src={imageUrl}
           alt={imageAlt}
+          sizes="(max-width:640px) 50vw, 30vw"
           type="astronaut"
           className="rounded-custom-md h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
         />

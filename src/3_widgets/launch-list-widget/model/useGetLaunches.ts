@@ -66,7 +66,7 @@ export const useGetLaunches = ({
       if (search) cleanParams.set('search', search);
       router.replace(`${pathname}?${cleanParams.toString()}`);
     }
-  }, [ordering, page, rawOrdering, rawPage, rawStatus, search, searchParams, status]);
+  }, [ordering, page, pathname, rawOrdering, rawPage, rawStatus, router, search, searchParams, status]);
 
   const { data, isLoading, isFetching, isError, refetch } = useGetLaunchesByNavigationQuery(
     isInitialQuery

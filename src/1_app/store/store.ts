@@ -1,6 +1,6 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
-import { baseNewsApi } from '@shared/api/baseNewsApi.ts';
-import { baseSpaceDevsApi } from '@shared/api/baseSpaceDevsApi.ts';
+import baseNewsApi from '@shared/api/baseNewsApi.ts';
+import baseSpaceDevsApi from '@shared/api/baseSpaceDevsApi.ts';
 
 const rootReducer = combineReducers({
   [baseSpaceDevsApi.reducerPath]: baseSpaceDevsApi.reducer,

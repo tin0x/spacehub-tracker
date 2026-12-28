@@ -13,7 +13,7 @@ export const useGetListArticles = ({
 }: {
   pageKey: ArticleListWidgetProps['pageKey'];
   initialData: { articlesPreviews?: ArticlePreview[] };
-  initialArgs: ArticlePreviewArgs;
+  initialArgs?: ArticlePreviewArgs;
 }) => {
   const searchParams = useSearchParams();
   const router = useRouter();

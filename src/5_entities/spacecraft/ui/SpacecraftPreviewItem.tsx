@@ -13,6 +13,7 @@ const SpacecraftPreviewItem: React.FC<SpacecraftPreviewItemProps> = ({ id, name,
         <Image
           src={imageUrl}
           alt={imageAlt}
+          sizes="(max-width:640px) 50vw, 30vw"
           type="spacecraft"
           className="rounded-custom-md h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />

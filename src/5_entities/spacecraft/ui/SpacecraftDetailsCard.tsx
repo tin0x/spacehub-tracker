@@ -29,9 +29,10 @@ const SpacecraftDetailsCard: React.FC<SpacecraftDetailsCardProps> = ({ spacecraf
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col items-center justify-between gap-10 sm:flex-row">
-        <div className="relative aspect-square flex-1">
+        <div className="relative aspect-square w-full flex-1">
           <Image
             type="spacecraft"
+            sizes="(max-width:768px) 100vw, 50vw"
             isRadius
             fill
             src={basicInfo.image.url}
