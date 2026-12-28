@@ -1,7 +1,7 @@
-import GalaxyIcon from '@shared/assets/icons/galaxy.svg?react';
-import SpaceSignalIcon from '@shared/assets/icons/space-signal.svg?react';
-import StarsIcon from '@shared/assets/icons/stars.svg?react';
-import AsteroidIcon from '@shared/assets/icons/asteroid.svg?react';
+import GalaxyIcon from '@shared/assets/icons/galaxy.svg';
+import SpaceSignalIcon from '@shared/assets/icons/space-signal.svg';
+import StarsIcon from '@shared/assets/icons/stars.svg';
+import AsteroidIcon from '@shared/assets/icons/asteroid.svg';
 
 export const queryPlaceholderTypes = {
   empty: {
